@@ -468,6 +468,12 @@ function boturea_enqueue_shop_js() {
             [], filemtime( get_stylesheet_directory() . '/shop-slider.js' ),
             true
         );
+        wp_enqueue_script(
+            'boturea-shop-carousel',
+            get_stylesheet_directory_uri() . '/shop-carousel.js',
+            [], filemtime( get_stylesheet_directory() . '/shop-carousel.js' ),
+            true
+        );
     }
 }
 add_action('wp_enqueue_scripts', 'boturea_enqueue_shop_js', 35);
@@ -547,3 +553,55 @@ add_filter( 'woocommerce_cart_ready_to_calc_shipping', function( $show_shipping 
     }
     return $show_shipping; // Laisse le calcul actif sur le checkout
 }, 99 );
+
+// ══════════════════════════════════════════
+// CAROUSEL WRAPPER — Transform grid to carousel
+// ══════════════════════════════════════════
+function boturea_wrap_carousel() {
+    if ( is_shop() || is_product_category() ) {
+        ?>
+        <div class="bts-carousel">
+            <div class="carousel-wrapper">
+                <ul class="products columns-4 carousel-track">
+        <?php
+    }
+}
+function boturea_close_carousel() {
+    if ( is_shop() || is_product_category() ) {
+        ?>
+                </ul>
+            </div>
+            <div class="carousel-controls">
+                <button class="carousel-prev" aria-label="Previous products">←</button>
+                <div class="carousel-dots"></div>
+                <button class="carousel-next" aria-label="Next products">→</button>
+            </div>
+        </div>
+        <script>
+            (function() {
+                const carousel = document.querySelector('.bts-carousel');
+                if (!carousel) return;
+                
+                const slides = carousel.querySelectorAll('.carousel-slide');
+                slides.forEach((_, i) => {
+                    const dot = document.createElement('span');
+                    dot.className = `carousel-dot ${i === 0 ? 'active' : ''}`;
+                    carousel.querySelector('.carousel-dots').appendChild(dot);
+                });
+            })();
+        </script>
+        <?php
+    }
+}
+
+add_action('woocommerce_after_shop_loop', function() {
+    remove_action('woocommerce_after_shop_loop', 'woocommerce_pagination', 10);
+}, 9);
+
+// Wrap each product in carousel-slide
+add_filter('post_class', function($classes, $post_id = null) {
+    if ( (is_shop() || is_product_category()) && get_post_type($post_id) === 'product' ) {
+        $classes[] = 'carousel-slide';
+    }
+    return $classes;
+}, 10, 2);
