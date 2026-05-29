@@ -324,19 +324,79 @@ body.woocommerce-shop .woocommerce-pagination ul.page-numbers li,
   ul.products.columns-4 { grid-template-columns: repeat(3, 1fr) !important; }
   .ast-woocommerce-container { padding: 0 24px 64px !important; }
 }
+
+@media (max-width: 1024px) {
+  ul.products.columns-4 { grid-template-columns: repeat(3, 1fr) !important; gap: 16px !important; }
+  .ast-woocommerce-container { padding: 0 20px 56px !important; }
+}
+
+@media (max-width: 960px) {
+  ul.products.columns-4 { grid-template-columns: repeat(2, 1fr) !important; gap: 14px !important; }
+  .ast-woocommerce-container { padding: 0 18px 52px !important; }
+  .bts-hero { padding: 20px 0 24px !important; }
+  .bts-hero__title { font-size: clamp(1.5rem, 4vw, 2.2rem) !important; }
+  .astra-shop-summary-wrap { padding: 12px 14px 14px !important; }
+  .woocommerce-loop-product__title { font-size: 12.5px !important; }
+}
+
 @media (max-width: 768px) {
   ul.products.columns-4 { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
   .bts-hero { padding: 16px 0 20px !important; }
+  .bts-hero__title { font-size: clamp(1.4rem, 3.5vw, 2rem) !important; }
+  .bts-hero__desc { font-size: 14px; }
   .bts-toolbar { flex-direction: column; align-items: flex-start; }
   .ast-woocommerce-container { padding: 0 16px 48px !important; }
   .astra-shop-summary-wrap { padding: 10px 12px 12px !important; }
+  .woocommerce-loop-product__title { font-size: 12px !important; }
+  .price .woocommerce-Price-amount { font-size: 13px !important; }
 }
-@media (max-width: 480px) {
+
+@media (max-width: 640px) {
   ul.products.columns-4 { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
-  .bts-hero__title { font-size: 1.4rem !important; }
+  .bts-hero { padding: 14px 0 18px !important; }
+  .bts-hero__title { font-size: clamp(1.25rem, 3.2vw, 1.75rem) !important; }
+  .bts-breadcrumb-custom { font-size: 11px; margin-bottom: 8px; }
+  .ast-woocommerce-container { padding: 0 14px 40px !important; }
+  .astra-shop-summary-wrap { padding: 9px 11px 11px !important; gap: 4px !important; }
+  .woocommerce-loop-product__title { font-size: 11.5px !important; }
+  .price .woocommerce-Price-amount { font-size: 12px !important; }
   ul.products li.product .button,
-  ul.products li.product .product_type_variable { font-size: 11px !important; padding: 7px 12px !important; }
-  .woocommerce-pagination .page-numbers { width: 36px !important; height: 36px !important; font-size: 13px !important; }
+  ul.products li.product .product_type_variable { font-size: 10px !important; padding: 7px 14px !important; }
+  .woocommerce-pagination .page-numbers { width: 36px !important; height: 36px !important; font-size: 12px !important; }
+  .bts-filter-btn { font-size: 12px; padding: 6px 14px; }
+  .woocommerce-result-count { font-size: 11px !important; }
+  .woocommerce-ordering select.orderby { font-size: 12px !important; }
+}
+
+@media (max-width: 480px) {
+  ul.products.columns-4 { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+  .bts-hero { padding: 12px 0 16px !important; }
+  .bts-hero__title { font-size: clamp(1.15rem, 3vw, 1.5rem) !important; }
+  .bts-breadcrumb-custom { font-size: 10px; margin-bottom: 6px; }
+  .ast-woocommerce-container { padding: 0 12px 36px !important; }
+  .astra-shop-summary-wrap { padding: 8px 10px 10px !important; gap: 3px !important; }
+  .ast-woo-product-category { font-size: 9px !important; }
+  .woocommerce-loop-product__title { font-size: 11px !important; line-height: 1.25 !important; }
+  .price .woocommerce-Price-amount { font-size: 11px !important; }
+  ul.products li.product .button,
+  ul.products li.product .product_type_variable { font-size: 9px !important; padding: 6px 12px !important; }
+  .woocommerce-pagination .page-numbers { width: 32px !important; height: 32px !important; font-size: 11px !important; }
+  .bts-filter-btn { font-size: 11px; padding: 5px 12px; }
+  .bts-swatch { width: 14px !important; height: 14px !important; }
+  .bts-swatch-more { width: 14px !important; height: 14px !important; font-size: 8px !important; }
+  .onsale { font-size: 8px !important; padding: 3px 7px !important; }
+}
+
+@media (max-width: 390px) {
+  ul.products.columns-4 { grid-template-columns: 1fr !important; gap: 8px !important; }
+  .bts-hero { padding: 10px 0 14px !important; }
+  .bts-hero__title { font-size: clamp(1rem, 2.5vw, 1.3rem) !important; }
+  .bts-hero__desc { font-size: 13px; max-width: 100%; }
+  .ast-woocommerce-container { padding: 0 10px 32px !important; }
+  .astra-shop-summary-wrap { padding: 7px 9px 9px !important; }
+  .woocommerce-loop-product__title { font-size: 10.5px !important; }
+  .price .woocommerce-Price-amount { font-size: 10px !important; }
+  .bts-filter-btn { font-size: 10px; padding: 4px 10px; }
 }
 
 /* ══════════════════════════════════════════

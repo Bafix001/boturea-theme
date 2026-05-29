@@ -353,10 +353,43 @@ body.menu-is-open { overflow: hidden; height: 100dvh; }
   .boturea-search-bar { padding: 12px 24px; }
 }
 
+/* Tablette moyenne : ajustements intermédiaires */
+@media (max-width: 1024px) and (min-width: 961px) {
+  .boturea-nav__inner { padding: 0 20px; gap: 8px; }
+}
+
 /* Très petits écrans (iPhone SE, etc.) */
 @media (max-width: 400px) {
-  .boturea-nav__logo img { height: 48px !important; } /* Ajusté pour pas que ça déborde */
-  .boturea-nav__inner { padding: 0 12px; gap: 12px; }
+  :root {
+    --nav-height: 72px;
+  }
+  
+  .boturea-nav__logo img { height: 46px !important; }
+  .boturea-nav__inner { padding: 0 10px; gap: 10px; }
+  .boturea-nav__icon-btn { width: 40px; height: 40px; flex-shrink: 0; }
+  .boturea-nav__icon-btn svg { width: 18px; height: 18px; }
+  .boturea-cart-count { min-width: 14px; height: 14px; font-size: 9px; padding: 0 3px; }
+  
+  /* Barre de recherche */
+  .boturea-search-bar { padding: 12px 16px; gap: 12px; }
+  .boturea-search-bar input[type="search"] { font-size: 16px; }
+  
+  /* Mobile panel */
+  .boturea-mobile-panel { padding: 12px 20px 60px; }
+  .boturea-mobile-panel nav > ul > li > a,
+  .boturea-mobile-panel nav > ul > li > span {
+    padding: 16px 0; font-size: 16px;
+  }
+  .mobile-submenu li a { font-size: 14px; padding: 10px 0; }
+}
+
+/* Ultra-petits écrans (< 360px) */
+@media (max-width: 360px) {
+  :root {
+    --nav-height: 68px;
+  }
+  
+  .boturea-nav__logo img { height: 42px !important; }
   .boturea-nav__icon-btn { width: 36px; height: 36px; }
-  .boturea-nav__icon-btn svg { width: 20px; height: 20px; }
+  .boturea-nav__icon-btn svg { width: 16px; height: 16px; }
 }

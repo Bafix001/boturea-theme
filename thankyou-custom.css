@@ -298,14 +298,83 @@ body.woocommerce-order-received a { color: var(--bts-green) !important; text-dec
 body.woocommerce-order-received a:hover { text-decoration: underline !important; }
 
 /* ── RESPONSIVE ── */
-@media (max-width: 600px) {
-  body.woocommerce-order-received .ast-container { padding: 24px 14px 60px !important; }
-  body.woocommerce-order-received ul.woocommerce-order-overview { grid-template-columns: 1fr 1fr !important; }
-  body.woocommerce-order-received .woocommerce-columns--addresses { grid-template-columns: 1fr !important; }
-  body.woocommerce-order-received .woocommerce-table--order-details thead th,
-  body.woocommerce-order-received .woocommerce-table--order-details tbody td,
+@media (max-width: 1024px) {
+  body.woocommerce-order-received .ast-container { padding: 36px 28px 72px !important; }
+  body.woocommerce-order-received ul.woocommerce-order-overview { grid-template-columns: repeat(3, 1fr) !important; gap: 12px !important; }
+  body.woocommerce-order-received ul.woocommerce-order-overview li { padding: 16px 18px !important; font-size: 10px !important; }
+}
+
+@media (max-width: 960px) {
+  body.woocommerce-order-received .ast-container { padding: 32px 24px 64px !important; }
+  body.woocommerce-order-received ul.woocommerce-order-overview { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+  body.woocommerce-order-received ul.woocommerce-order-overview li { padding: 15px 16px !important; font-size: 9.5px !important; }
+  body.woocommerce-order-received ul.woocommerce-order-overview li strong { font-size: 14px !important; }
+  body.woocommerce-order-received .woocommerce-columns--addresses { gap: 10px !important; }
+}
+
+@media (max-width: 768px) {
+  body.woocommerce-order-received .ast-container { padding: 28px 18px 56px !important; padding-top: 20px !important; }
+  body.woocommerce-order-received p.woocommerce-notice--success { padding: 18px 20px !important; font-size: 14px !important; }
+  body.woocommerce-order-received p.woocommerce-notice--success::before { width: 32px !important; height: 32px !important; background-size: 16px !important; }
+  body.woocommerce-order-received ul.woocommerce-order-overview { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+  body.woocommerce-order-received ul.woocommerce-order-overview li { padding: 14px 15px !important; font-size: 9px !important; }
+  body.woocommerce-order-received ul.woocommerce-order-overview li strong { font-size: 13px !important; margin-top: 6px !important; }
+  body.woocommerce-order-received .woocommerce-columns--addresses { grid-template-columns: 1fr !important; gap: 10px !important; }
+  body.woocommerce-order-received .woocommerce-column { padding: 18px 20px !important; }
+  body.woocommerce-order-received .woocommerce-table--order-details thead th { padding: 10px 18px !important; font-size: 10px !important; }
+  body.woocommerce-order-received .woocommerce-table--order-details tbody td { padding: 14px 18px !important; font-size: 13px !important; }
   body.woocommerce-order-received .woocommerce-table--order-details tfoot th,
-  body.woocommerce-order-received .woocommerce-table--order-details tfoot td { padding-left: 16px !important; padding-right: 16px !important; }
+  body.woocommerce-order-received .woocommerce-table--order-details tfoot td { padding: 12px 18px !important; font-size: 13px !important; }
+  body.woocommerce-order-received .woocommerce-order-details__title { padding: 18px 20px !important; font-size: 13px !important; }
+}
+
+@media (max-width: 640px) {
+  body.woocommerce-order-received .ast-container { padding: 24px 14px 48px !important; padding-top: 18px !important; }
+  body.woocommerce-order-received p.woocommerce-notice--success { padding: 16px 16px !important; font-size: 13px !important; }
+  body.woocommerce-order-received p.woocommerce-notice--success::before { width: 30px !important; height: 30px !important; background-size: 15px !important; }
+  body.woocommerce-order-received ul.woocommerce-order-overview { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+  body.woocommerce-order-received ul.woocommerce-order-overview li { padding: 12px 13px !important; font-size: 8.5px !important; }
+  body.woocommerce-order-received ul.woocommerce-order-overview li strong { font-size: 12px !important; margin-top: 5px !important; }
+  body.woocommerce-order-received .woocommerce-order > p { padding: 16px 16px !important; font-size: 12px !important; }
+  body.woocommerce-order-received .woocommerce-bacs-bank-details { padding: 16px 16px !important; }
+  body.woocommerce-order-received .wc-bacs-bank-details-heading { font-size: 12px !important; margin-bottom: 10px !important; }
+  body.woocommerce-order-received .woocommerce-columns--addresses { grid-template-columns: 1fr !important; gap: 8px !important; }
+  body.woocommerce-order-received .woocommerce-column { padding: 16px 15px !important; }
+  body.woocommerce-order-received .woocommerce-column__title { font-size: 10px !important; margin-bottom: 10px !important; }
+  body.woocommerce-order-received .woocommerce-customer-details address { font-size: 13px !important; }
+  body.woocommerce-order-received .woocommerce-table--order-details { border-radius: 14px !important; overflow: hidden !important; }
+  body.woocommerce-order-received .woocommerce-table--order-details thead th { padding: 10px 14px !important; font-size: 9px !important; }
+  body.woocommerce-order-received .woocommerce-table--order-details tbody td { padding: 12px 14px !important; font-size: 12px !important; }
+  body.woocommerce-order-received .woocommerce-table--order-details tfoot th,
+  body.woocommerce-order-received .woocommerce-table--order-details tfoot td { padding: 10px 14px !important; font-size: 12px !important; }
+  body.woocommerce-order-received .woocommerce-table--order-details tfoot tr:last-child th,
+  body.woocommerce-order-received .woocommerce-table--order-details tfoot tr:last-child td { font-size: 14px !important; }
+  body.woocommerce-order-received .woocommerce-order-details__title { padding: 16px 16px !important; font-size: 12px !important; }
+}
+
+@media (max-width: 480px) {
+  body.woocommerce-order-received .ast-container { padding: 20px 12px 40px !important; padding-top: 16px !important; }
+  body.woocommerce-order-received p.woocommerce-notice--success { padding: 14px 14px !important; font-size: 12px !important; }
+  body.woocommerce-order-received p.woocommerce-notice--success::before { width: 28px !important; height: 28px !important; background-size: 14px !important; }
+  body.woocommerce-order-received ul.woocommerce-order-overview { grid-template-columns: 1fr 1fr !important; gap: 6px !important; }
+  body.woocommerce-order-received ul.woocommerce-order-overview li { padding: 10px 11px !important; font-size: 8px !important; }
+  body.woocommerce-order-received ul.woocommerce-order-overview li strong { font-size: 11px !important; margin-top: 4px !important; }
+  body.woocommerce-order-received .woocommerce-columns--addresses { grid-template-columns: 1fr !important; gap: 6px !important; }
+  body.woocommerce-order-received .woocommerce-column { padding: 14px 13px !important; }
+  body.woocommerce-order-received .woocommerce-table--order-details thead th { padding: 8px 12px !important; font-size: 8px !important; }
+  body.woocommerce-order-received .woocommerce-table--order-details tbody td { padding: 10px 12px !important; font-size: 11px !important; }
+  body.woocommerce-order-received .woocommerce-table--order-details tfoot th,
+  body.woocommerce-order-received .woocommerce-table--order-details tfoot td { padding: 8px 12px !important; font-size: 11px !important; }
+  body.woocommerce-order-received .woocommerce-table--order-details tfoot tr:last-child th,
+  body.woocommerce-order-received .woocommerce-table--order-details tfoot tr:last-child td { font-size: 13px !important; }
+}
+
+@media (max-width: 390px) {
+  body.woocommerce-order-received .ast-container { padding: 16px 10px 36px !important; padding-top: 14px !important; }
+  body.woocommerce-order-received p.woocommerce-notice--success { padding: 12px 12px !important; font-size: 11px !important; }
+  body.woocommerce-order-received ul.woocommerce-order-overview li { padding: 8px 9px !important; font-size: 7.5px !important; }
+  body.woocommerce-order-received ul.woocommerce-order-overview li strong { font-size: 10px !important; }
+  body.woocommerce-order-received .woocommerce-column { padding: 12px 11px !important; }
 }
 
 /* ── FIX espace haut ── */

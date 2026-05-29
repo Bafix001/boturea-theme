@@ -733,9 +733,33 @@ body { overflow-x:hidden !important; background:var(--gray) !important; }
   .btr-reassurance__inner { padding: 64px 32px; }
 }
 
+@media (max-width: 1024px) {
+  /* Transition intermédiaire Héro */
+  .bt-left  { padding: 72px 40px 72px 48px; }
+  .bt-right { width: 50%; padding: 40px 28px; }
+  .bt-visual { max-width: 480px; gap: 18px; }
+  .bt-cards-row { gap: 18px; }
+  .bt-card { border-radius: 14px; }
+  
+  /* Feature */
+  .btr-feature__inner { padding: 0 28px; gap: 56px; }
+  
+  /* Bestsellers */
+  .btr-bestsellers__inner { padding: 0 32px; }
+}
+
 @media (max-width: 960px) {
+  /* Héro sur Tablette moyenne */
+  .bt-left  { padding: 64px 36px 64px 40px; }
+  .bt-right { width: 52%; padding: 36px 24px; }
+  .bt-visual { max-width: 460px; gap: 16px; }
+  .bt-cards-row { gap: 16px; }
+  .bt-title { font-size: clamp(40px, 5vw, 64px); }
+  .bt-sub { font-size: 16px; }
+  .bt-btn { padding: 14px 28px; font-size: 13.5px; }
+  
   /* Feature empilé sur Tablette */
-  .btr-feature__inner { grid-template-columns: 1fr; gap: 64px; }
+  .btr-feature__inner { grid-template-columns: 1fr; gap: 56px; }
   .btr-feature__media { max-width: 600px; margin: 0 auto; }
   .btr-feature__floating-badge { right: 24px; bottom: -24px; }
   
@@ -746,51 +770,105 @@ body { overflow-x:hidden !important; background:var(--gray) !important; }
 @media (max-width: 800px) {
   /* Héro Tablette Portrait */
   .bt-hero { flex-direction: column; min-height: auto; }
-  .bt-left  { padding: 64px 28px 48px; }
-  .bt-right { width: 100%; padding: 40px 28px 56px; }
+  .bt-left  { padding: 56px 24px 40px; }
+  .bt-right { width: 100%; padding: 36px 24px 48px; }
   .bt-divider { display: none; }
   .bt-text  { max-width: 100%; text-align: center; }
-  .bt-sub   { margin-left: auto; margin-right: auto; }
+  .bt-sub   { margin-left: auto; margin-right: auto; font-size: 15px; }
   .bt-actions, .bt-stats, .bt-badges-row { justify-content: center; }
-  .bt-visual { max-width: 550px; margin: 0 auto; gap: 20px; }
-  .bt-cards-row { gap: 20px; }
+  .bt-visual { max-width: 520px; margin: 0 auto; gap: 18px; }
+  .bt-cards-row { gap: 18px; }
   .bt-scroll-hint { display: none; }
+  .bt-title { font-size: clamp(36px, 8vw, 56px); }
+  
+  /* Globals */
+  .btr-categories__inner, .btr-bestsellers__inner, 
+  .btr-feature__inner, .btr-reassurance__inner {
+    padding: 72px 24px;
+  }
 }
 
 @media (max-width: 640px) {
   /* Héro Smartphone */
-  .bt-left { padding: 52px 20px 40px; }
-  .bt-right { padding: 32px 20px 44px; }
-  .bt-title { font-size: clamp(36px, 9vw, 52px); }
-  .bt-sub { font-size: 15px; }
-  .bt-stats { gap: 20px; }
-  .bt-visual { max-width: 100%; gap: 16px; }
-  .bt-cards-row { gap: 16px; }
-  .bt-card-label { font-size: 14px; padding: 14px; } 
-  .bt-price { font-size: 15px; }
+  .bt-left { padding: 48px 18px 36px; }
+  .bt-right { padding: 28px 18px 40px; }
+  .bt-title { font-size: clamp(32px, 8.5vw, 48px); }
+  .bt-sub { font-size: 14px; margin: 0 0 32px; }
+  .bt-stats { gap: 16px; margin-top: 32px; }
+  .bt-stat-num { font-size: 22px; }
+  .bt-stat-label { font-size: 11px; }
+  .bt-actions { gap: 10px; }
+  .bt-btn { padding: 12px 24px; font-size: 13px; }
+  .bt-pill { font-size: 10px; padding: 6px 14px; margin-bottom: 24px; }
+  .bt-visual { max-width: 100%; gap: 14px; }
+  .bt-cards-row { gap: 14px; flex-wrap: wrap; }
+  .bt-card-label { font-size: 13px; padding: 12px; } 
+  .bt-price { font-size: 14px; }
 
   /* Feature Smartphone */
-  .btr-feature { padding: 80px 0; }
-  .btr-feature__inner { padding: 0 24px; gap: 48px; }
-  .btr-feature__title { font-size: 2.25rem; }
-  .btr-feature__floating-badge { display: none; } /* Caché pour l'ergonomie mobile */
+  .btr-feature { padding: 72px 0; }
+  .btr-feature__inner { padding: 0 18px; gap: 40px; }
+  .btr-feature__title { font-size: clamp(28px, 7vw, 40px); }
+  .btr-feature__floating-badge { display: none; }
 
+  /* Bestsellers Smartphone */
+  .btr-bestsellers { padding: 72px 0; }
+  
   /* Réassurance Smartphone */
   .btr-reassurance__inner { 
-    grid-template-columns: 1fr; /* On empile tout verticalement */
-    gap: 40px; 
-    padding: 64px 24px; 
+    grid-template-columns: 1fr;
+    gap: 32px; 
+    padding: 56px 18px; 
   }
   .btr-reassurance__divider { 
-    width: 64px; height: 1px; 
+    width: 56px; height: 1px; 
     background: linear-gradient(to right, transparent, rgba(0,0,0,0.1) 30%, rgba(0,0,0,0.1) 70%, transparent); 
     margin: 0 auto; 
   }
   .btr-reassurance__item { padding: 0; }
 }
 
-@media (max-width: 390px) {
+@media (max-width: 480px) {
   /* Petits Smartphones */
-  .bt-title { font-size: 34px; }
-  .bt-btn { padding: 14px 22px; font-size: 13.5px; }
+  .bt-title { font-size: clamp(28px, 7.5vw, 42px); }
+  .bt-sub { font-size: 13.5px; }
+  .bt-btn { padding: 11px 20px; font-size: 12.5px; }
+  .bt-pill { font-size: 9px; padding: 5px 12px; }
+  .bt-actions { gap: 8px; }
+  .bt-visual { gap: 12px; }
+  .bt-cards-row { gap: 12px; }
+  .bt-card-label { font-size: 12px; padding: 10px; }
+  .bt-price { font-size: 13px; }
+  
+  .btr-categories__inner, .btr-bestsellers__inner, 
+  .btr-feature__inner, .btr-reassurance__inner {
+    padding: 56px 16px;
+  }
+}
+
+@media (max-width: 390px) {
+  /* Très petits Smartphones (iPhone SE, etc.) */
+  .bt-title { font-size: clamp(26px, 7vw, 38px); }
+  .bt-sub { font-size: 13px; margin: 0 0 24px; }
+  .bt-btn { padding: 10px 18px; font-size: 12px; }
+  .bt-pill { font-size: 8.5px; padding: 4px 10px; margin-bottom: 16px; }
+  .bt-stats { gap: 12px; margin-top: 24px; }
+  .bt-stat-num { font-size: 20px; }
+  .bt-stat-label { font-size: 10px; }
+  
+  .bt-left  { padding: 40px 14px 32px; }
+  .bt-right { padding: 24px 14px 36px; }
+  .bt-visual { gap: 10px; }
+  .bt-cards-row { gap: 10px; }
+  .bt-card { border-radius: 12px; padding: 20px 16px 16px; }
+  .bt-card-label { font-size: 11px; padding: 8px; }
+  .bt-price { font-size: 12px; }
+  
+  .btr-feature__inner { padding: 0 14px; gap: 32px; }
+  .btr-feature__title { font-size: clamp(24px, 6.5vw, 32px); }
+  
+  .btr-categories__inner, .btr-bestsellers__inner, 
+  .btr-reassurance__inner {
+    padding: 48px 14px;
+  }
 }
