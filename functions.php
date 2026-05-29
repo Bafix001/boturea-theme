@@ -1,11 +1,32 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-// Chargement du thème parent Astra
+// ══════════════════════════════════════════
+// CACHE BUSTING HELPER - Auto version via filemtime()
+// ══════════════════════════════════════════
+/**
+ * Get file modification time for cache busting
+ * @param string $file_path Path to the file
+ * @return int|false File modification time or false if file doesn't exist
+ */
+function boturea_get_file_version( $file_path ) {
+    $full_path = get_stylesheet_directory() . $file_path;
+    return file_exists( $full_path ) ? filemtime( $full_path ) : false;
+}
+
+// Chargement du thème parent Astra et style.css du thème enfant
 function boturea_enqueue_parent() {
+    // Parent theme style
     wp_enqueue_style(
         'astra-theme-css',
         get_template_directory_uri() . '/style.css'
+    );
+    // Child theme main style
+    wp_enqueue_style(
+        'boturea-style',
+        get_stylesheet_directory_uri() . '/style.css',
+        ['astra-theme-css'],
+        filemtime( get_stylesheet_directory() . '/style.css' )
     );
 }
 add_action( 'wp_enqueue_scripts', 'boturea_enqueue_parent', 10 );
