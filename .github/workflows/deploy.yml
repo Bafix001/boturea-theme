@@ -21,7 +21,7 @@ jobs:
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASSWORD }}
           port: ${{ secrets.FTP_PORT }}
-          server-dir: /public_html/wp-content/themes/_astra-child/
+          server-dir: /public_html/wp-content/themes/astra-child/
           ftp-args: "--passive-mode"
           exclude: |
             **/.git*
