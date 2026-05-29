@@ -1,0 +1,54 @@
+/* ============================================================
+   DESIGN FOOTER BOTUREA (Version Finale)
+   ============================================================ */
+
+/* Nettoyage du fond et espacements */
+.site-footer {
+    background: #ffffff !important;
+    border-top: 1px solid #e5e5e7 !important;
+    padding: 60px 0 30px !important;
+}
+
+/* Style des titres (Playfair Display) */
+.site-footer .widget-title {
+    font-family: 'Playfair Display', serif !important;
+    font-size: 1.1rem !important;
+    color: #1d1d1f !important;
+    margin-bottom: 20px !important;
+    text-transform: none !important;
+}
+
+/* Style des liens (Inter) */
+.site-footer .menu li a {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13px !important;
+    color: #6e6e73 !important;
+    text-decoration: none !important;
+    transition: 0.3s ease !important;
+}
+
+.site-footer .menu li a:hover {
+    color: #2d4a35 !important; /* Ton vert Boturea */
+}
+
+/* Gestion des listes */
+.site-footer ul {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.site-footer ul li {
+    margin-bottom: 12px !important;
+}
+
+/* Copyright centré tout en bas */
+.ast-footer-copyright {
+    text-align: center !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 11px !important;
+    color: #6e6e73 !important;
+    margin-top: 40px !important;
+    border-top: 1px solid #e5e5e7 !important;
+    padding-top: 20px !important;
+}
