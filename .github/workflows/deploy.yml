@@ -4,106 +4,27 @@ on:
   push:
     branches:
       - main
-      - production
-    paths:
-      - '**.css'
-      - '**.js'
-      - '**.php'
-      - 'functions.php'
-      - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
 jobs:
-  deploy:
+  web-deploy:
+    name: Deploy to WordPress
     runs-on: ubuntu-latest
-    name: Deploy to WordPress Server
-
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
+
+      - name: Sync with Hostinger FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
         with:
-          fetch-depth: 0
-
-      - name: Setup SSH Key
-        run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
-          chmod 600 ~/.ssh/id_rsa
-          ssh-keyscan -t rsa ${{ secrets.SERVER_HOST }} >> ~/.ssh/known_hosts 2>/dev/null || true
-
-      - name: Create Backup
-        run: |
-          ssh -i ~/.ssh/id_rsa ${{ secrets.SSH_USER }}@${{ secrets.SERVER_HOST }} \
-            "cd ${{ secrets.THEME_PATH }} && \
-             cp -r . ~/backups/boturea-$(date +%Y%m%d-%H%M%S) && \
-             echo 'Backup created successfully'"
-
-      - name: Deploy Files via SCP
-        run: |
-          scp -i ~/.ssh/id_rsa -r \
-            *.css *.js *.php \
-            ${{ secrets.SSH_USER }}@${{ secrets.SERVER_HOST }}:${{ secrets.THEME_PATH }}/
-
-      - name: Deploy .github if exists
-        run: |
-          if [ -d ".github/workflows" ]; then
-            scp -i ~/.ssh/id_rsa -r .github \
-              ${{ secrets.SSH_USER }}@${{ secrets.SERVER_HOST }}:${{ secrets.THEME_PATH }}/
-          fi
-
-      - name: Clear WordPress Cache
-        run: |
-          ssh -i ~/.ssh/id_rsa ${{ secrets.SSH_USER }}@${{ secrets.SERVER_HOST }} \
-            "cd ${{ secrets.THEME_PATH }} && \
-             wp cache flush --allow-root || echo 'Cache flush skipped' && \
-             echo 'Cache cleared'"
-
-      - name: Verify Deployment
-        run: |
-          ssh -i ~/.ssh/id_rsa ${{ secrets.SSH_USER }}@${{ secrets.SERVER_HOST }} \
-            "ls -la ${{ secrets.THEME_PATH }}/*.css | head -5 && \
-             echo '✓ Deployment verified'"
-
-      - name: Slack Notification Success
-        if: success() && secrets.SLACK_WEBHOOK != ''
-        uses: slackapi/slack-github-action@v1.24.0
-        with:
-          payload: |
-            {
-              "text": "✅ Boturea Theme Deployment Successful",
-              "blocks": [
-                {
-                  "type": "section",
-                  "text": {
-                    "type": "mrkdwn",
-                    "text": "*Boturea Theme - Deployment Success* ✅\n*Branch:* ${{ github.ref_name }}\n*Commit:* ${{ github.sha }}\n*Author:* ${{ github.actor }}"
-                  }
-                }
-              ]
-            }
-        env:
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK }}
-
-      - name: Slack Notification Failure
-        if: failure() && secrets.SLACK_WEBHOOK != ''
-        uses: slackapi/slack-github-action@v1.24.0
-        with:
-          payload: |
-            {
-              "text": "❌ Boturea Theme Deployment Failed",
-              "blocks": [
-                {
-                  "type": "section",
-                  "text": {
-                    "type": "mrkdwn",
-                    "text": "*Boturea Theme - Deployment Failed* ❌\n*Branch:* ${{ github.ref_name }}\n*Commit:* ${{ github.sha }}\n*Author:* ${{ github.actor }}\n*Action:* <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Details>"
-                  }
-                }
-              ]
-            }
-        env:
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK }}
-
-      - name: Cleanup SSH Key
-        if: always()
-        run: rm -f ~/.ssh/id_rsa
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: ${{ secrets.FTP_PORT }}
+          server-dir: /public_html/wp-content/themes/astra-child/
+          ftp-args: "--passive-mode"
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            README.md
