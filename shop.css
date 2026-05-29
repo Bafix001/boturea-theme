@@ -388,11 +388,12 @@ body.woocommerce-shop .woocommerce-pagination ul.page-numbers li,
 }
 
 @media (max-width: 390px) {
-  ul.products.columns-4 { grid-template-columns: 1fr !important; gap: 8px !important; }
+  ul.products.columns-4 { grid-template-columns: repeat(1, 1fr) !important; gap: 8px !important; }
   .bts-hero { padding: 10px 0 14px !important; }
   .bts-hero__title { font-size: clamp(1rem, 2.5vw, 1.3rem) !important; }
   .bts-hero__desc { font-size: 13px; max-width: 100%; }
-  .ast-woocommerce-container { padding: 0 10px 32px !important; }
+  .ast-woocommerce-container { padding: 0 10px 32px !important; width: 100% !important; overflow-x: hidden !important; }
+  ul.products.columns-4 { width: 100% !important; }
   .astra-shop-summary-wrap { padding: 7px 9px 9px !important; }
   .woocommerce-loop-product__title { font-size: 10.5px !important; }
   .price .woocommerce-Price-amount { font-size: 10px !important; }
