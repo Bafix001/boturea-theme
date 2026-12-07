@@ -5,6 +5,12 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
+// Styles d'exemple « Collections Design », redirections, outil admin de nettoyage.
+require_once get_stylesheet_directory() . '/inc/collections-design.php';
+if ( is_admin() ) {
+    require_once get_stylesheet_directory() . '/inc/admin-nettoyage.php';
+}
+
 // ══════════════════════════════════════════════════════════════
 // SEO — titres (déjà gérés par WordPress/Astra), meta description,
 // Open Graph, Twitter Card, canonical et données structurées JSON-LD.
@@ -689,7 +695,7 @@ function boturea_render_xsell_block( $heading, $limit = 2 ) {
             <?php if ( $xp_img ) : ?><img src="<?php echo esc_url( $xp_img ); ?>" alt="<?php echo esc_attr( $xp->get_name() ); ?>" /><?php endif; ?>
           </a>
           <div class="bcd-xsell__info">
-            <a href="<?php echo esc_url( $xp->get_permalink() ); ?>" class="bcd-xsell__name"><?php echo esc_html( $xp->get_name() ); ?></a>
+            <a href="<?php echo esc_url( $xp->get_permalink() ); ?>" class="bcd-xsell__name"><?php echo esc_html( wp_strip_all_tags( $xp->get_name() ) ); ?></a>
             <span class="bcd-xsell__price"><?php echo wp_kses_post( $xp->get_price_html() ); ?></span>
           </div>
           <?php if ( $xp_can_add ) : ?>
@@ -735,7 +741,7 @@ function boturea_render_added_to_cart( $cart_item_key ) {
           <img src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( $p->get_name() ); ?>" />
         </a>
         <div class="bcd-added__info">
-          <a href="<?php echo esc_url( $p->get_permalink() ); ?>" class="bcd-added__name"><?php echo esc_html( $p->get_name() ); ?></a>
+          <a href="<?php echo esc_url( $p->get_permalink() ); ?>" class="bcd-added__name"><?php echo esc_html( wp_strip_all_tags( $p->get_name() ) ); ?></a>
           <?php if ( $meta ) : ?><div class="bcd-added__meta"><?php echo wp_kses_post( $meta ); ?></div><?php endif; ?>
           <span class="bcd-added__price"><?php echo wp_kses_post( wc_price( $item['line_total'] + $item['line_tax'] ) ); ?></span>
         </div>
@@ -810,7 +816,7 @@ function boturea_render_cart_drawer() {
           <img src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( $p->get_name() ); ?>" />
         </a>
         <div class="bcd-item__info">
-          <a href="<?php echo esc_url( $p->get_permalink() ); ?>" class="bcd-item__name"><?php echo esc_html( $p->get_name() ); ?></a>
+          <a href="<?php echo esc_url( $p->get_permalink() ); ?>" class="bcd-item__name"><?php echo esc_html( wp_strip_all_tags( $p->get_name() ) ); ?></a>
           <?php if ( $meta ) : ?><div class="bcd-item__meta"><?php echo wp_kses_post( $meta ); ?></div><?php endif; ?>
           <div class="bcd-item__qty">
             <button type="button" class="bcd-qty-btn bcd-qty-btn--minus" aria-label="Diminuer">−</button>
@@ -1433,6 +1439,15 @@ function boturea_hide_astra_header() {
     echo '<style>#masthead{display:none!important;}</style>';
 }
 add_action( 'wp_head', 'boturea_hide_astra_header' );
+
+// L'en-tête Astra n'était que masqué en CSS : ses deux anciens menus
+// WordPress (iPhone 15/14/13, liens /categorie/… en 404, ancres #services,
+// #reviews, #whyus sans section) restaient dans le HTML, lus par Google et
+// les lecteurs d'écran. On ne le génère plus du tout : la navigation du
+// site est boturea_inject_nav().
+add_action( 'wp', function () {
+    remove_all_actions( 'astra_header' );
+} );
 
 // Helper : URL d'une catégorie produit WooCommerce
 function boturea_cat_url( $slug ) {
@@ -2095,6 +2110,23 @@ add_action( 'pre_get_posts', function ( $query ) {
         ];
     }
 
+    // Bouton de marque (iPhone / Samsung) : tous les modèles dont le slug
+    // commence par la marque. Ignoré si un modèle précis est déjà choisi.
+    $marque = sanitize_key( wp_unslash( $_GET['marque'] ?? '' ) );
+    if ( empty( $_GET['modele'] ) && isset( boturea_brand_labels()[ $marque ] ) ) {
+        $brand_models = array_filter(
+            (array) get_terms( [ 'taxonomy' => 'pa_modele', 'fields' => 'slugs', 'hide_empty' => false ] ),
+            function ( $slug ) use ( $marque ) { return 0 === strpos( $slug, $marque . '-' ); }
+        );
+        if ( $brand_models ) {
+            $tax_query[] = [
+                'taxonomy' => 'pa_modele',
+                'field'    => 'slug',
+                'terms'    => array_values( $brand_models ),
+            ];
+        }
+    }
+
     if ( ! empty( $_GET['type'] ) ) {
         $tax_query[] = [
             'taxonomy' => 'product_tag',
@@ -2140,6 +2172,11 @@ function boturea_color_hex( $name ) {
     ];
     $key = strtolower( trim( $name ) );
     return $map[ $key ] ?? '#ccc';
+}
+
+/** Marques reconnues dans les slugs pa_modele (iphone-16, samsung-galaxy-s26…). */
+function boturea_brand_labels() {
+    return [ 'iphone' => 'iPhone', 'samsung' => 'Samsung' ];
 }
 
 /**
@@ -2697,7 +2734,7 @@ add_filter( 'woocommerce_email_enabled_customer_note', function ( $enabled, $ord
 // anglais selon la page, avec renvoi vers WhatsApp pour le reste. Aucun coût
 // d'usage : pas d'IA payante, pas d'abonnement.
 // Numéro WhatsApp de la boutique, au format international SANS le « + ».
-define( 'BOTUREA_WHATSAPP_NUMBER', '22940540026' );
+define( 'BOTUREA_WHATSAPP_NUMBER', '2290140540026' ); // +229 01 40 54 00 26 (format 10 chiffres depuis 2024)
 
 // Adresse d'une page du site dans la langue courante (slugs traduits).
 function boturea_url_current_lang( $url ) {

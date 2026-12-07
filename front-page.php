@@ -283,8 +283,17 @@ foreach ($bts_cats as $slug => $m) {
 </section>
 
 <!-- ════════════════════════════════════════════════════════════
-     DESIGN COLLECTIONS — Placeholders (remplacer img par vraie URL)
+     DESIGN COLLECTIONS — produits publiés de « Collections de Design »
      ════════════════════════════════════════════════════════════ -->
+<?php
+$design_products = wc_get_products( [
+  'category' => [ 'collections-de-design' ], // sous-catégories incluses
+  'limit'    => 24,
+  'status'   => 'publish',
+  'orderby'  => 'menu_order',
+  'order'    => 'ASC',
+] );
+if ( $design_products ) : ?>
 <section class="btr-design-cols">
 
   <div class="btr-design-cols__head">
@@ -295,88 +304,20 @@ foreach ($bts_cats as $slug => $m) {
   </div>
 
   <div class="btr-design-cols__grid" id="btr-dc-grid">
-    <?php
-    /* ── Collections de design — remplacer 'img' par l'URL réelle quand dispo ── */
-    $design_collections = [
-      [
-        'name'  => 'Naruto Shippuden',
-        'img'   => get_stylesheet_directory_uri() . '/assets/images/design/naruto.webp',
-        'color' => '#FF6B35',
-        'emoji' => '🍥',
-      ],
-      [
-        'name'  => 'Marvel',
-        'img'   => get_stylesheet_directory_uri() . '/assets/images/design/marvel.jpg',
-        'color' => '#E30000',
-        'emoji' => '⚡',
-      ],
-      [
-        'name'  => 'One Piece',
-        'img'   => get_stylesheet_directory_uri() . '/assets/images/design/one-piece.webp',
-        'color' => '#1A1A2E',
-        'emoji' => '☠️',
-      ],
-      [
-        'name'  => 'Dragon Ball',
-        'img'   => get_stylesheet_directory_uri() . '/assets/images/design/dragon-ball.webp',
-        'color' => '#F5A623',
-        'emoji' => '🐉',
-      ],
-      [
-        'name'  => 'Nature & Fleurs',
-        'img'   => get_stylesheet_directory_uri() . '/assets/images/design/fleur.avif',
-        'color' => '#2D4A35',
-        'emoji' => '🌿',
-      ],
-      [
-        'name'  => 'Minimaliste',
-        'img'   => get_stylesheet_directory_uri() . '/assets/images/design/minimaliste.jpg',
-        'color' => '#1d1d1f',
-        'emoji' => '◼',
-      ],
-      [
-        'name'  => 'Sport',
-        'img'   => '',
-        'color' => '#0057B7',
-        'emoji' => '⚽',
-      ],
-      [
-        'name'  => 'Vintage',
-        'img'   => '',
-        'color' => '#8B4513',
-        'emoji' => '📷',
-      ],
-    ];
-
-    foreach ($design_collections as $col) : ?>
-    <a class="btr-dc-card" href="<?php echo esc_url(home_url('/collections-design/')); ?>">
-
-      <!-- Nom au-dessus (comme rhinoshield) -->
-      <div class="btr-dc-card__label">
-        <?php echo esc_html($col['name']); ?>
+    <?php foreach ( $design_products as $dp ) :
+      $dp_img = get_the_post_thumbnail_url( $dp->get_id(), 'woocommerce_single' );
+      if ( ! $dp_img ) continue; // pas de case grise ?>
+    <a class="btr-dc-card" href="<?php echo esc_url( get_permalink( $dp->get_id() ) ); ?>">
+      <div class="btr-dc-card__label"><?php echo esc_html( boturea_product_modele( $dp ) ); ?></div>
+      <div class="btr-dc-card__img" style="background:var(--gray);">
+        <img src="<?php echo esc_url( $dp_img ); ?>" alt="<?php echo esc_attr( $dp->get_name() ); ?>" loading="lazy" />
       </div>
-
-      <!-- Image ou placeholder coloré -->
-      <div class="btr-dc-card__img"
-           style="background: <?php echo esc_attr($col['color']); ?>;">
-        <?php if (!empty($col['img'])) : ?>
-          <img src="<?php echo esc_url($col['img']); ?>"
-               alt="<?php echo esc_attr($col['name']); ?>"
-               loading="lazy" />
-        <?php else : ?>
-          <!-- Placeholder : sera remplacé par la vraie image -->
-          <div class="btr-dc-placeholder">
-            <span class="btr-dc-placeholder__emoji"><?php echo $col['emoji']; ?></span>
-            <span class="btr-dc-placeholder__text">Image à venir</span>
-          </div>
-        <?php endif; ?>
-      </div>
-
     </a>
     <?php endforeach; ?>
   </div>
 
 </section>
+<?php endif; ?>
 
 <!-- ════════════════════════════════════════════════════════════
      TICKER — Séparateur animé

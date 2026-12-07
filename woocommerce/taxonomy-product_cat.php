@@ -40,6 +40,24 @@ $selected_modele  = isset( $_GET['modele'] ) ? sanitize_title( wp_unslash( $_GET
 $selected_type    = isset( $_GET['type'] ) ? sanitize_title( wp_unslash( $_GET['type'] ) ) : '';
 $selected_couleurs = isset( $_GET['couleur'] ) ? array_map( 'sanitize_title', (array) wp_unslash( $_GET['couleur'] ) ) : [];
 $active_filters_count = ( $selected_modele ? 1 : 0 ) + ( $selected_type ? 1 : 0 ) + count( $selected_couleurs );
+
+// ── Boutons de marque (iPhone / Samsung) : déduits du début du slug des
+// modèles présents dans la catégorie. Affichés seulement s'il y a au moins
+// 2 marques. Le filtre lui-même est appliqué dans functions.php (pre_get_posts).
+$brands = array_filter( boturea_brand_labels(), function ( $brand ) use ( $modeles ) {
+    foreach ( $modeles as $m ) {
+        if ( 0 === strpos( $m->slug, $brand . '-' ) ) return true;
+    }
+    return false;
+}, ARRAY_FILTER_USE_KEY );
+$selected_marque = isset( $_GET['marque'] ) ? sanitize_key( wp_unslash( $_GET['marque'] ) ) : '';
+if ( ! isset( $brands[ $selected_marque ] ) ) $selected_marque = '';
+if ( $selected_marque ) {
+    // Le menu « Modèle » ne propose plus que les modèles de la marque choisie.
+    $modeles = array_values( array_filter( $modeles, function ( $m ) use ( $selected_marque ) {
+        return 0 === strpos( $m->slug, $selected_marque . '-' );
+    } ) );
+}
 ?>
 
 <div class="bpl-wrap bcat-page">
@@ -138,6 +156,17 @@ $active_filters_count = ( $selected_modele ? 1 : 0 ) + ( $selected_type ? 1 : 0 
        soumission — le filtre restait bloqué sur le premier choix. Les
        deux formulaires sont donc de vrais frères, jamais l'un dans
        l'autre. -->
+  <?php if ( count( $brands ) > 1 ) : $brand_base = get_term_link( $cat ); ?>
+  <nav class="bcat-brands" aria-label="Marque">
+    <a href="<?php echo esc_url( $brand_base ); ?>" class="bcat-brand<?php echo $selected_marque ? '' : ' is-active'; ?>">Tous</a>
+    <?php foreach ( $brands as $brand => $label ) : ?>
+      <a href="<?php echo esc_url( add_query_arg( 'marque', $brand, $brand_base ) ); ?>"
+         class="bcat-brand<?php echo $selected_marque === $brand ? ' is-active' : ''; ?>"
+         <?php echo $selected_marque === $brand ? 'aria-current="page"' : ''; ?>><?php echo esc_html( $label ); ?></a>
+    <?php endforeach; ?>
+  </nav>
+  <?php endif; ?>
+
   <div class="bpl-toolbar bpl-toolbar--filters">
     <span class="bpl-count">
       <?php woocommerce_result_count(); ?>
@@ -148,6 +177,9 @@ $active_filters_count = ( $selected_modele ? 1 : 0 ) + ( $selected_type ? 1 : 0 
       <form class="bpl-toolbar__filters-form" method="get">
         <?php if ( isset( $_GET['orderby'] ) ) : ?>
           <input type="hidden" name="orderby" value="<?php echo esc_attr( wp_unslash( $_GET['orderby'] ) ); ?>" />
+        <?php endif; ?>
+        <?php if ( $selected_marque ) : ?>
+          <input type="hidden" name="marque" value="<?php echo esc_attr( $selected_marque ); ?>" />
         <?php endif; ?>
 
         <?php if ( ! empty( $modeles ) ) : ?>

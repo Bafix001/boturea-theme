@@ -472,3 +472,17 @@ body .bdc-card__img img {
   .bdc-hero-full { height: 45vh; min-height: 240px; }
   .bdc-card { flex: 0 0 calc(100% / 1.6); min-width: 130px; }
 }
+
+/* Grille produits des sections (même carte que les pages catégorie) */
+.bdc-section ul.products.bpl-grid.bdc-grid {
+  padding: 0 0 8px !important;
+  background: transparent;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 16px !important;
+}
+@media (max-width: 960px) {
+  .bdc-section ul.products.bpl-grid.bdc-grid { grid-template-columns: repeat(3, 1fr) !important; }
+}
+@media (max-width: 640px) {
+  .bdc-section ul.products.bpl-grid.bdc-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+}

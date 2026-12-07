@@ -434,3 +434,32 @@ body .bacc-feature__img img {
   .bacc-feature__content,
   .bacc-feature:nth-child(2n) .bacc-feature__content { order: 2; }
 }
+
+/* ─── Boutons de marque (Tous / iPhone / Samsung) ─────────── */
+.bcat-page .bcat-brands {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 7vw 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.bcat-page .bcat-brand {
+  padding: 10px 22px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.bcat-page .bcat-brand:hover { border-color: var(--black); }
+.bcat-page .bcat-brand.is-active { background: var(--black); border-color: var(--black); color: var(--white); }
+@media (max-width: 768px) {
+  .bcat-page .bcat-brands { padding: 18px 6vw 0; }
+  .bcat-page .bcat-brands { gap: 8px; }
+  .bcat-page .bcat-brand { padding: 9px 16px; font-size: 14px; }
+}

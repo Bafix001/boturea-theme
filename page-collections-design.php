@@ -77,40 +77,27 @@ function bdc_get_cat_image( $cat, $size = 'full' ) {
         'vintage'      => get_stylesheet_directory_uri() . '/assets/images/banniere/banniere-vintage.jpg',
     ];
 
-    if ( ! empty( $subcats ) && ! is_wp_error( $subcats ) ) :
-        $slide_i = 0;
-        foreach ( $subcats as $cat ) :
-            $bg_img   = bdc_get_cat_image( $cat, 'full' );
-            if ( ! $bg_img && isset( $banner_map[ $cat->slug ] ) ) {
-                $bg_img = $banner_map[ $cat->slug ];
-            }
-            $cat_url  = get_term_link( $cat );
-            $cat_desc = $cat->description ?: 'Découvrez notre collection ' . $cat->name . '.';
+    // Bannière figée : les 6 images d'origine, dans le même ordre,
+    // indépendamment des produits publiés.
+    $hero_slides = [
+        'Animé & Manga'   => 'anime-manga',
+        'Minimaliste'     => 'minimaliste',
+        'Nature & Fleurs' => 'nature-fleurs',
+        'Sport'           => 'sport',
+        'Super-Héros'     => 'super-heros',
+        'Vintage'         => 'vintage',
+    ];
+    $slide_i = 0;
+    foreach ( $hero_slides as $slide_name => $slide_slug ) :
+        $bg_img = $banner_map[ $slide_slug ];
     ?>
     <div class="bdc-hf-slide <?php echo $slide_i === 0 ? 'active' : ''; ?>" data-index="<?php echo $slide_i; ?>">
-      <?php if ( $bg_img ) : ?>
-        <img class="bdc-hf-bg"
-             src="<?php echo esc_url( $bg_img ); ?>"
-             alt="<?php echo esc_attr( $cat->name ); ?>"
-             loading="<?php echo $slide_i === 0 ? 'eager' : 'lazy'; ?>" />
-      <?php else : ?>
-        <div class="bdc-hf-bg bdc-hf-bg--placeholder"></div>
-      <?php endif; ?>
-
+      <img class="bdc-hf-bg"
+           src="<?php echo esc_url( $bg_img ); ?>"
+           alt="<?php echo esc_attr( $slide_name ); ?>"
+           loading="<?php echo $slide_i === 0 ? 'eager' : 'lazy'; ?>" />
     </div>
     <?php $slide_i++; endforeach; ?>
-
-    <?php else : /* Aucune catégorie encore */ ?>
-    <div class="bdc-hf-slide active">
-      <div class="bdc-hf-bg bdc-hf-bg--placeholder"></div>
-      <div class="bdc-hf-overlay"></div>
-      <div class="bdc-hf-content">
-        <span class="bdc-hf-eyebrow">Collections de Design</span>
-        <h1 class="bdc-hf-title">VOS COLLECTIONS ARRIVENT</h1>
-        <p class="bdc-hf-sub">Importez votre CSV WooCommerce pour voir les collections s'afficher automatiquement.</p>
-      </div>
-    </div>
-    <?php endif; ?>
 
   </div><!-- /.bdc-hf-track -->
 
@@ -122,76 +109,35 @@ function bdc_get_cat_image( $cat, $size = 'full' ) {
 
 
 <!-- ═══════════════════════════════════════════════════════════════
-     SECTIONS PAR CATÉGORIE — 1 section par sous-catégorie
-     Titre = nom de la catégorie (ex: Animé, Super-Héros…)
-     Cartes = produits de cette catégorie
+     SECTIONS PAR CATÉGORIE — 1 section par sous-catégorie, avec ses
+     produits publiés. Carte = même carte que les pages catégorie
+     (boturea_render_design_card dans inc/collections-design.php).
      ══════════════════════════════════════════════════════════════ -->
 <div class="bdc-sections">
 
   <?php if ( ! empty( $subcats ) && ! is_wp_error( $subcats ) ) :
       foreach ( $subcats as $cat ) :
-
-          /* Produits de cette catégorie, triés par popularité */
           $products = wc_get_products( [
               'category' => [ $cat->slug ],
-              'limit'    => 12,
+              'limit'    => 24,
               'status'   => 'publish',
-              'orderby'  => 'popularity',
-              'order'    => 'DESC',
+              'orderby'  => 'menu_order',
+              'order'    => 'ASC',
           ] );
-
           if ( empty( $products ) ) continue;
-
-          $row_id = 'bdc-row-' . $cat->term_id;
   ?>
-
-  <section class="bdc-section">
-
+  <section class="bdc-section" id="<?php echo esc_attr( $cat->slug ); ?>">
     <div class="bdc-section__head">
       <h2 class="bdc-section__title">
         <span class="bdc-section__bar"></span>
         <?php echo esc_html( $cat->name ); ?>
       </h2>
-      <div class="bdc-section__nav">
-      </div>
     </div>
-
-    <div class="bdc-row-wrap">
-      <div class="bdc-row" id="<?php echo esc_attr( $row_id ); ?>">
-        <?php foreach ( $products as $product ) :
-            $pid  = $product->get_id();
-            $img  = get_the_post_thumbnail_url( $pid, 'woocommerce_single' );
-            $url  = get_permalink( $pid );
-            $name = $product->get_name();
-        ?>
-        <a class="bdc-card" href="<?php echo esc_url( $url ); ?>">
-          <div class="bdc-card__img">
-            <?php if ( $img ) : ?>
-              <img src="<?php echo esc_url( $img ); ?>"
-                   alt="<?php echo esc_attr( $name ); ?>"
-                   loading="lazy" />
-            <?php else : ?>
-              <div class="bdc-card__img-ph"></div>
-            <?php endif; ?>
-          </div>
-          <div class="bdc-card__name"><?php echo esc_html( $name ); ?></div>
-        </a>
-        <?php endforeach; ?>
-      </div><!-- /.bdc-row -->
-
-    </div><!-- /.bdc-row-wrap -->
+    <ul class="products bpl-grid bdc-grid">
+      <?php foreach ( $products as $product ) boturea_render_design_card( $product ); ?>
+    </ul>
   </section>
-
-  <?php endforeach; ?>
-
-  <?php else : ?>
-  <div class="bdc-empty">
-    <p>Aucune collection trouvée.</p>
-    <p>Importez votre CSV dans <strong>WooCommerce → Produits → Importer</strong><br />
-       avec la colonne Categories remplie ainsi :<br />
-       <code>Collections de Design &gt; Animé</code></p>
-  </div>
-  <?php endif; ?>
+  <?php endforeach; endif; ?>
 
 </div><!-- /.bdc-sections -->
 
