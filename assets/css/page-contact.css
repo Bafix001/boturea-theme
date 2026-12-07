@@ -1,0 +1,206 @@
+/* ════════════════════════════════════════════════════════════
+   PAGE CONTACT — Boturea
+   ════════════════════════════════════════════════════════════ */
+
+.bct-page { background: var(--gray); }
+
+/* ─── Hero (photo pleine largeur, assombrie) ─────────────────── */
+.bct-hero {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  min-height: 46vh;
+  background-size: cover;
+  background-position: center 30%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bct-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10,14,20,0.55) 0%, rgba(10,14,20,0.75) 100%),
+    linear-gradient(100deg, rgba(1,90,110,0.35) 0%, transparent 60%);
+}
+
+.bct-hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  padding: 24px;
+  text-align: center;
+}
+
+.bct-eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.bct-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: var(--weight-bold);
+  color: var(--white);
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+
+.bct-sub {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ─── Corps : infos + formulaire ─────────────────────────────── */
+.bct-body {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 24px 80px;
+  display: grid;
+  grid-template-columns: minmax(0, 720px);
+  justify-content: center;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .bct-body { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Cartes coordonnées */
+.bct-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bct-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  text-decoration: none;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.bct-card:hover { border-color: var(--black); transform: translateY(-2px); }
+.bct-card--static:hover { transform: none; border-color: var(--border); }
+
+.bct-card__icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: var(--gray);
+  color: var(--black);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 4px;
+}
+.bct-card__icon svg { width: 18px; height: 18px; }
+
+.bct-card__label {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.bct-card__value {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: var(--weight-semibold);
+  color: var(--black);
+  line-height: 1.4;
+}
+
+/* Formulaire */
+.bct-form-wrap {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: clamp(24px, 4vw, 40px);
+}
+
+.bct-form-wrap h2 {
+  font-family: var(--font-body);
+  font-size: 1.3rem;
+  font-weight: var(--weight-bold);
+  color: var(--black);
+  margin: 0 0 20px;
+}
+
+.bct-notice {
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  margin-bottom: 20px;
+}
+.bct-notice--success { background: rgba(22,163,74,0.1); color: #128a3e; }
+.bct-notice--error { background: rgba(220,38,38,0.08); color: #dc2626; }
+
+.bct-form { display: flex; flex-direction: column; gap: 16px; }
+.bct-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 560px) { .bct-form__row { grid-template-columns: 1fr; } }
+
+.bct-form__field { display: flex; flex-direction: column; gap: 6px; }
+.bct-form__field label {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: var(--weight-semibold);
+  color: var(--black);
+}
+
+.bct-form__field input,
+.bct-form__field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--black);
+  background: var(--gray);
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.18s ease, background 0.18s ease;
+  resize: vertical;
+}
+.bct-form__field input:focus,
+.bct-form__field textarea:focus {
+  border-color: var(--black);
+  background: var(--white);
+}
+
+.bct-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+
+.bct-submit {
+  align-self: flex-start;
+  height: 50px;
+  padding: 0 32px;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  transition: background 0.18s ease;
+  margin-top: 4px;
+}
+.bct-submit:hover { background: var(--gold-dark); }

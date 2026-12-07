@@ -1,0 +1,1184 @@
+/* ════════════════════════════════════════════════════════════
+   PAGE CHECKOUT — 2 colonnes, style Boturea
+   ════════════════════════════════════════════════════════════ */
+
+/* ─── Reset Astra ────────────────────────────────────────────── */
+.woocommerce-checkout .site-content,
+.woocommerce-checkout #primary,
+.woocommerce-checkout #main,
+.woocommerce-checkout .entry-content,
+.woocommerce-checkout .ast-container {
+  background: var(--gray) !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.woocommerce-checkout .entry-title,
+.woocommerce-checkout .ast-breadcrumbs-wrapper { display: none !important; }
+
+/* ─── En-tête simplifié (nom du site seul) ───────────────────── */
+.boturea-nav--checkout .boturea-nav__inner {
+  justify-content: center;
+  padding: 22px 0;
+}
+.boturea-nav__wordmark a {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: var(--weight-extrabold);
+  letter-spacing: 0.08em;
+  color: var(--black);
+  text-decoration: none;
+}
+
+/* ─── Wrapper ────────────────────────────────────────────────── */
+.woocommerce-checkout .woocommerce {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+form.woocommerce-checkout { display: block !important; }
+
+/* ─── 2 cartes flottantes sur fond gris ───────────────────────────
+   .bco-cols / .bco-col-left / .bco-col-right sont des <div> réels
+   ouverts/fermés via des hooks WooCommerce (voir functions.php) —
+   pas une grille CSS à plat sur les enfants du <form>, qui calcule
+   les hauteurs de ligne sur TOUTE la grille et décale tout dès que
+   les deux côtés n'ont pas le même nombre de blocs. */
+.bco-cols {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  max-width: 1180px;
+  margin: 32px auto 60px;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.bco-col-left {
+  flex: 1 1 56%;
+  min-width: 0;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+  padding: 36px 40px;
+  box-sizing: border-box;
+}
+
+#customer_details { display: block !important; float: none !important; width: 100% !important; max-width: none; }
+#customer_details .col-1,
+#customer_details .col-2 { width: 100% !important; float: none !important; }
+
+.bco-col-right {
+  flex: 1 1 44%;
+  min-width: 0;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.bco-col-right__inner {
+  position: sticky;
+  top: 24px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+  padding: 32px 36px;
+  box-sizing: border-box;
+}
+
+#order_review_heading { display: none !important; }
+
+#order_review,
+.woocommerce-page #order_review {
+  float: none !important;
+  width: 100% !important;
+}
+
+@media (max-width: 900px) {
+  .bco-cols { flex-direction: column; gap: 20px; padding: 0 16px; margin: 20px auto 40px; }
+  .bco-col-left { padding: 28px 22px; }
+  #customer_details { max-width: none; }
+  .bco-col-right { flex-basis: auto; }
+  .bco-col-right__inner { position: static; padding: 24px 20px; }
+}
+
+/* ─── Titres de section (Détails de facturation / Adresse de livraison) ── */
+#customer_details h3 {
+  font-family: var(--font-body) !important;
+  font-size: 0.92rem !important;
+  font-weight: var(--weight-bold) !important;
+  color: var(--black) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  margin: 0 0 16px !important;
+  padding: 0 0 0 10px !important;
+  border: none !important;
+  border-left: 3px solid var(--gold-dark) !important;
+}
+
+.woocommerce-shipping-fields > h3 { margin-top: 26px !important; }
+
+/* ─── Champs de formulaire (compacts) ────────────────────────── */
+#customer_details .form-row { margin: 0 0 10px !important; padding: 0 !important; }
+
+/* Grille à 6 colonnes : permet à la fois les paires (Prénom/Nom, chacun
+   sur 3/6) et les trios (Ville/Région/CP, chacun sur 2/6) sans deux
+   systèmes de grille différents. */
+.woocommerce-billing-fields__field-wrapper,
+.woocommerce-shipping-fields__field-wrapper {
+  display: grid !important;
+  grid-template-columns: repeat(6, 1fr) !important;
+  gap: 10px 12px !important;
+}
+.woocommerce-billing-fields__field-wrapper > .form-row,
+.woocommerce-shipping-fields__field-wrapper > .form-row {
+  grid-column: 1 / -1 !important;
+}
+.form-row-first, .form-row-last { grid-column: span 3 !important; }
+
+#billing_first_name_field, #billing_last_name_field,
+#billing_phone_field, #billing_email_field {
+  grid-column: span 3 !important;
+}
+#shipping_city_field, #shipping_state_field, #shipping_postcode_field {
+  grid-column: span 2 !important;
+}
+#billing_country_field, #billing_pay_method_field { grid-column: 1 / -1 !important; }
+#billing_city_field, #billing_postcode_field { grid-column: span 3 !important; }
+
+#customer_details label {
+  display: block !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.7rem !important;
+  font-weight: var(--weight-semibold) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.03em !important;
+  color: var(--muted) !important;
+  margin-bottom: 5px !important;
+}
+#customer_details label .required { color: var(--gold-dark) !important; text-decoration: none; }
+
+#customer_details .input-text,
+#customer_details input[type="text"],
+#customer_details input[type="email"],
+#customer_details input[type="tel"],
+#customer_details input[type="password"],
+#customer_details select,
+#customer_details textarea {
+  width: 100% !important;
+  height: 40px !important;
+  padding: 0 12px !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 9px !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.85rem !important;
+  color: var(--black) !important;
+  background: var(--white) !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  transition: border-color 0.18s ease !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+#customer_details textarea { height: 76px !important; padding: 10px 12px !important; }
+
+#customer_details input:focus,
+#customer_details select:focus,
+#customer_details textarea:focus {
+  border-color: var(--gold-dark) !important;
+  box-shadow: 0 0 0 3px rgba(0,184,217,0.12) !important;
+}
+
+#customer_details select {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%231d1d1f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 16px !important;
+  padding-right: 34px !important;
+  cursor: pointer !important;
+}
+
+.select2-container .select2-selection--single {
+  height: 40px !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 9px !important;
+}
+.select2-container .select2-selection__rendered { line-height: 40px !important; padding-left: 12px !important; }
+.select2-container .select2-selection__arrow { height: 38px !important; }
+
+/* Champs d'adresse de livraison : repliés tant que la case n'est pas
+   cochée. WooCommerce gère normalement ce basculement en JS (jQuery),
+   mais avec l'optimisation "Load JS Deferred" de LiteSpeed, ce script
+   ne s'exécute qu'après une interaction utilisateur — au premier
+   affichage, le bloc reste donc visible en double. On le pilote ici
+   en CSS pur (:has), indépendant du chargement/délai du JS. */
+.woocommerce-shipping-fields .shipping_address { display: none !important; }
+.woocommerce-shipping-fields:has(#ship-to-different-address-checkbox:checked) .shipping_address {
+  display: block !important;
+}
+
+/* Checkbox "adresse de livraison différente" */
+#ship-to-different-address {
+  margin: 18px 0 0 !important;
+}
+#ship-to-different-address label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  font-size: 0.85rem !important;
+  font-weight: var(--weight-medium) !important;
+  color: var(--black) !important;
+  cursor: pointer;
+}
+#ship-to-different-address input[type="checkbox"] {
+  width: 18px; height: 18px; accent-color: var(--gold-dark); cursor: pointer;
+}
+
+.woocommerce-additional-fields { margin-top: 24px !important; }
+.woocommerce-additional-fields h3 { display: none !important; }
+
+/* Case "Créer un compte ?" — retirée du formulaire pour rester au plus
+   simple (checkout invité uniquement, comme le modèle de référence). */
+p.create-account { display: none !important; }
+
+/* ─── Bannière livraison gratuite (résumé) ───────────────────── */
+.bco-summary-shipping__banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(1,219,255,0.06);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: var(--black);
+  margin-bottom: 16px;
+}
+.bco-summary-shipping__banner svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--gold-dark); }
+.bco-summary-shipping__banner strong { font-weight: var(--weight-semibold); }
+.bco-summary-shipping__banner--unlocked { background: rgba(22,163,74,0.08); }
+.bco-summary-shipping__banner--unlocked svg { color: #16a34a; }
+.bco-summary-shipping__banner--unlocked strong { color: #16a34a; }
+
+/* ─── Mode d'expédition — lignes sélectionnables (façon "Shipping
+   method" du modèle de référence) ─────────────────────────────── */
+/* La ligne <th>Expédition</th><td><ul>...</ul></td> du tableau récap
+   comprimait <td> à une largeur de colonne étroite (les cellules du
+   tableau se partagent la largeur par défaut) — on l'empile en bloc
+   pleine largeur pour laisser les options respirer. */
+/* Tableau récap en lignes flex (et non en vraies cellules de tableau) :
+   un <th>/<td> "block" dans un <tr> de tableau est réencapsulé dans une
+   cellule anonyme dont la largeur est celle d'UNE colonne (~200px) —
+   les options de livraison ne pouvaient donc jamais prendre toute la
+   largeur, et leurs libellés étaient rognés. */
+#order_review table.shop_table,
+#order_review table.shop_table tbody,
+#order_review table.shop_table tfoot { display: block !important; width: 100% !important; }
+#order_review table.shop_table tr {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+}
+#order_review table.shop_table tr > * { width: auto !important; }
+#order_review table.shop_table tr .product-name { flex: 1 1 auto !important; }
+#order_review table.shop_table tr.shipping { flex-direction: column !important; align-items: stretch !important; gap: 0 !important; }
+#order_review table.shop_table tr.shipping th,
+#order_review table.shop_table tr.shipping td {
+  display: block !important;
+  width: 100% !important;
+}
+#order_review table.shop_table tr.shipping th {
+  text-align: left !important;
+  padding-bottom: 8px !important;
+}
+
+ul#shipping_method {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+ul#shipping_method li {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  text-align: left !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 10px !important;
+  padding: 12px 14px !important;
+}
+ul#shipping_method li:has(input:checked) { border-color: var(--gold-dark) !important; background: rgba(0,184,217,0.04) !important; }
+
+/* display:block (pas flex) : le nom de la méthode peut être long et
+   passer sur 2 lignes (ex. "Livraison Nationale (hors Cotonou)") —
+   un flex avec margin-left:auto sur le prix chevauchait le texte
+   dès que ça wrappait. Le radio flotte à gauche, le label devient
+   son propre contexte de bloc (overflow:hidden) pour se caler à
+   droite du radio sans jamais repasser dessous au retour à la ligne. */
+ul#shipping_method input[type="radio"] {
+  width: 16px !important;
+  height: 16px !important;
+  accent-color: var(--gold-dark) !important;
+  float: left !important;
+  margin: 3px 8px 0 0 !important;
+}
+ul#shipping_method label {
+  display: block !important;
+  overflow: hidden !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.85rem !important;
+  font-weight: var(--weight-medium) !important;
+  color: var(--black) !important;
+  cursor: pointer !important;
+  margin: 0 !important;
+  line-height: 1.4 !important;
+  text-align: left !important;
+  text-indent: 0 !important;
+}
+ul#shipping_method label .woocommerce-Price-amount {
+  float: right !important;
+  font-weight: var(--weight-semibold) !important;
+  padding-left: 12px !important;
+  white-space: nowrap !important;
+}
+
+/* ─── Code promo ───────────────────────────────────────────────
+   Rendu à sa position par défaut, avant .bco-cols (voir functions.php)
+   — recentré à la même largeur que les 2 colonnes en dessous. */
+/* Le lien "Avez-vous un code promo ? Cliquez ici…" ne sert qu'à
+   révéler le formulaire en JS — mais celui-ci est de toute façon
+   affiché en permanence ci-dessous (règle suivante), donc le lien
+   ne fait plus que doubler le même champ. Masqué entièrement. */
+.woocommerce-form-coupon-toggle { display: none !important; }
+
+.checkout_coupon {
+  max-width: 1180px !important;
+  width: calc(100% - 48px) !important;
+  margin: 16px auto 0 !important;
+  padding: 6px 6px 6px 14px !important;
+  background: var(--white) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+  box-sizing: border-box !important;
+}
+/* !important indispensable : WooCommerce rend ce <form> avec
+   style="display:none" en dur (sans espace après les ':', donc le
+   sélecteur [style*="display: none"] avec espace ne le détecte pas
+   non plus — restait donc caché par l'attribut inline, plus
+   prioritaire qu'une règle de feuille de style sans !important). */
+.checkout_coupon { display: flex !important; }
+.checkout_coupon input[name="coupon_code"] {
+  outline: none !important;
+  box-shadow: none !important;
+}
+.checkout_coupon p { margin: 0 !important; flex: 1 1 auto !important; min-width: 0 !important; }
+.checkout_coupon .form-row-first { flex: 1 1 140px !important; float: none !important; width: auto !important; padding: 0 !important; margin: 0 !important; }
+.checkout_coupon .form-row-last { flex: 0 0 auto !important; float: none !important; width: auto !important; padding: 0 !important; margin: 0 !important; }
+
+.checkout_coupon input[name="coupon_code"] {
+  width: 100% !important; height: 34px !important; padding: 0 10px !important;
+  border: 1.5px solid var(--border) !important; border-radius: 9px !important;
+  font-family: var(--font-body) !important; font-size: 0.82rem !important;
+  color: var(--black) !important; background: var(--gray) !important;
+  outline: none !important; box-sizing: border-box !important;
+}
+.checkout_coupon input[name="coupon_code"]:focus { border-color: var(--gold-dark) !important; background: var(--white) !important; }
+
+/* .button.button (classe répétée) : assets/css/woocommerce.css a une
+   règle ".woocommerce button.button" plus spécifique (2 classes + 1
+   type), chargée après ce fichier, qui repassait ce bouton en noir
+   générique malgré le !important (même cause que le bouton "Ajouter
+   au panier" des fiches produit, déjà rencontrée sur ce chantier). */
+.checkout_coupon input[type="submit"],
+.checkout_coupon .button.button {
+  height: 34px !important; padding: 0 12px !important;
+  background: var(--gold-dark) !important; color: var(--white) !important;
+  border: none !important; border-radius: 9px !important;
+  font-family: var(--font-body) !important; font-size: 0.78rem !important; font-weight: var(--weight-semibold) !important;
+  cursor: pointer !important; white-space: nowrap !important; width: auto !important; display: inline-block !important;
+  transition: background 0.18s ease !important;
+}
+.checkout_coupon input[type="submit"]:hover,
+.checkout_coupon .button.button:hover { background: var(--black) !important; }
+
+/* ─── Table résumé de commande ───────────────────────────────── */
+#order_review table.shop_table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-family: var(--font-body) !important;
+  margin: 0 0 16px !important;
+}
+#order_review table thead { display: none !important; }
+#order_review table tbody tr { border-bottom: 1px solid var(--border) !important; }
+#order_review table td, #order_review table th { padding: 12px 0 !important; vertical-align: middle !important; border: none !important; }
+
+.bco-item-row { display: flex; align-items: center; gap: 12px; }
+.bco-item-thumb {
+  position: relative;
+  flex-shrink: 0;
+  width: 52px; height: 52px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--white);
+}
+body .bco-item-thumb img { width: 100% !important; height: 100% !important; object-fit: cover; display: block; }
+.bco-item-qty {
+  position: absolute;
+  top: -6px; right: -6px;
+  min-width: 18px; height: 18px;
+  padding: 0 4px;
+  border-radius: 50%;
+  background: var(--gold-dark);
+  color: var(--white);
+  font-size: 0.68rem;
+  font-weight: var(--weight-bold);
+  display: flex; align-items: center; justify-content: center;
+  box-sizing: border-box;
+}
+.bco-item-name {
+  font-size: 0.85rem !important;
+  font-weight: var(--weight-medium) !important;
+  color: var(--black) !important;
+}
+#order_review table .product-name { font-weight: var(--weight-medium) !important; color: var(--black) !important; }
+#order_review table .product-total { font-weight: var(--weight-semibold) !important; text-align: right !important; font-size: 0.85rem !important; }
+
+#order_review table tfoot tr { border-bottom: 1px solid var(--border) !important; }
+#order_review table tfoot tr:last-child { border-bottom: none !important; }
+#order_review table tfoot th { color: var(--muted) !important; font-size: 0.82rem !important; font-weight: var(--weight-regular) !important; }
+#order_review table tfoot td { font-weight: var(--weight-semibold) !important; text-align: right !important; font-size: 0.85rem !important; }
+#order_review table tfoot tr.order-total th,
+#order_review table tfoot tr.order-total td {
+  font-size: 1.15rem !important;
+  font-weight: var(--weight-bold) !important;
+  color: var(--black) !important;
+  padding-top: 16px !important;
+}
+
+/* ─── Paiement (colonne de gauche, après les champs) ───────────
+   Plus de carte imbriquée dans la carte : #payment vit directement
+   dans .bco-col-left (déjà une carte blanche), un titre de section
+   ("Paiement", injecté via functions.php) précède la liste des
+   moyens de paiement, stylée comme des lignes sélectionnables —
+   même traitement que "Mode d'expédition" pour rester cohérent. */
+.bco-payment-title {
+  font-family: var(--font-body) !important;
+  font-size: 0.92rem !important;
+  font-weight: var(--weight-bold) !important;
+  color: var(--black) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  margin: 28px 0 14px !important;
+  padding: 0 0 0 10px !important;
+  border: none !important;
+  border-left: 3px solid var(--gold-dark) !important;
+}
+
+#payment {
+  max-width: none;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  margin-top: 0 !important;
+}
+
+#payment ul.payment_methods {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#payment ul.payment_methods li {
+  padding: 14px 16px !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 10px !important;
+  font-family: var(--font-body) !important;
+  margin-bottom: 8px !important;
+}
+#payment ul.payment_methods li:last-child { margin-bottom: 0 !important; }
+#payment ul.payment_methods li:has(input:checked) { border-color: var(--gold-dark) !important; background: rgba(0,184,217,0.04) !important; }
+
+#payment ul.payment_methods li label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  font-size: 0.875rem !important;
+  font-weight: var(--weight-medium) !important;
+  color: var(--black) !important;
+  cursor: pointer !important;
+  margin: 0 !important;
+}
+
+#payment ul.payment_methods input[type="radio"] {
+  width: 16px !important;
+  height: 16px !important;
+  accent-color: var(--gold-dark) !important;
+  flex-shrink: 0 !important;
+}
+
+#payment .payment_box {
+  background: var(--gray) !important;
+  padding: 12px 14px !important;
+  margin: 10px 0 0 !important;
+  border-radius: 8px !important;
+  font-size: 0.82rem !important;
+  color: var(--muted) !important;
+  font-family: var(--font-body) !important;
+}
+
+#payment .place-order { padding: 20px 0 0 !important; }
+
+#payment #place_order {
+  width: 100% !important;
+  height: 54px !important;
+  background: #16a34a !important;
+  color: var(--white) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-family: var(--font-body) !important;
+  font-size: 1rem !important;
+  font-weight: var(--weight-bold) !important;
+  cursor: pointer !important;
+  transition: background 0.22s ease !important;
+}
+#payment #place_order:hover { background: #128a3e !important; }
+
+.woocommerce-privacy-policy-text {
+  font-size: 0.75rem !important;
+  color: var(--muted) !important;
+  padding: 0 20px 14px !important;
+  margin: 0 !important;
+  font-family: var(--font-body) !important;
+}
+
+#payment .woocommerce-terms-and-conditions-wrapper input[type="checkbox"] {
+  accent-color: var(--gold-dark) !important;
+}
+
+/* ════════════════════════════════════════════════════════════
+   PAGE MERCI (order-received) — 2 colonnes façon reçu
+   Gauche : accueil + adresse + bouton de suivi
+   Droite : carte "Récapitulatif de commande"
+   ════════════════════════════════════════════════════════════ */
+
+.woocommerce-order {
+  max-width: 1040px !important;
+  margin: 56px auto 90px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-family: var(--font-body) !important;
+}
+
+/* Les 2 colonnes sont de vrais conteneurs, ouverts/fermés par PHP
+   (functions.php, hooks woocommerce_before_thankyou / woocommerce_thankyou)
+   — et non plus des cases de grille CSS partagées. Une grille calcule la
+   hauteur de chaque LIGNE sur le plus grand élément des deux colonnes ;
+   comme les adresses arrivent tout à la fin du DOM natif WooCommerce
+   (après le tableau de détails), la grille les éloignait du reste de la
+   colonne droite et donnait l'impression de 2 cartes disjointes. Avec de
+   vrais <div>, chaque colonne empile son contenu indépendamment. */
+.bor-cols {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 56px !important;
+}
+.bor-col-left { flex: 1 1 0 !important; min-width: 0 !important; }
+.bor-col-right { flex: 1.05 1 0 !important; min-width: 0 !important; }
+
+/* ─── Colonne gauche : accueil ───────────────────────────────── */
+.bor-hero { margin: 0 0 34px !important; }
+.bor-hero__badge {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 52px !important;
+  height: 52px !important;
+  margin: 0 0 20px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%) !important;
+  color: var(--white) !important;
+  box-shadow: 0 8px 22px rgba(0, 184, 217, 0.35) !important;
+}
+.bor-hero__badge svg { width: 24px !important; height: 24px !important; flex-shrink: 0 !important; }
+.bor-hero__title {
+  font-family: var(--font-display) !important;
+  font-size: 2.1rem !important;
+  font-weight: var(--weight-extrabold) !important;
+  color: var(--black) !important;
+  margin: 0 0 12px !important;
+  line-height: 1.18 !important;
+}
+.bor-hero__desc {
+  font-family: var(--font-body) !important;
+  font-size: 0.9rem !important;
+  color: var(--muted) !important;
+  line-height: 1.65 !important;
+  max-width: 400px !important;
+}
+
+/* ─── Notice d'échec (les commandes réussies utilisent .bor-hero) ──
+   Descendants (pas enfants directs) : ces notices sont maintenant
+   nichées dans .bor-col-right, pas enfants directs de .woocommerce-order. */
+.woocommerce-order .woocommerce-notice--success { display: none !important; }
+.woocommerce-order .woocommerce-notice--error {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  text-align: left !important;
+  margin: 0 0 24px !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  color: #dc2626 !important;
+  font-size: 1rem !important;
+  font-weight: var(--weight-semibold) !important;
+}
+.woocommerce-order .woocommerce-notice--error::before {
+  content: '' !important;
+  width: 44px !important;
+  height: 44px !important;
+  flex-shrink: 0 !important;
+  border-radius: 50% !important;
+  display: block !important;
+  background: #dc2626 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/20px no-repeat !important;
+}
+
+.woocommerce-thankyou-order-failed-actions {
+  display: flex !important;
+  gap: 10px !important;
+  justify-content: flex-start !important;
+  list-style: none !important;
+  margin: 0 0 28px !important;
+  padding: 0 !important;
+}
+.woocommerce-thankyou-order-failed-actions .button {
+  display: inline-block !important;
+  padding: 12px 22px !important;
+  background: var(--black) !important;
+  color: var(--white) !important;
+  border-radius: 10px !important;
+  font-size: 0.85rem !important;
+  font-weight: var(--weight-semibold) !important;
+  text-decoration: none !important;
+  transition: background 0.18s ease !important;
+}
+.woocommerce-thankyou-order-failed-actions .button:hover { background: var(--gold-dark) !important; }
+
+/* ─── Adresses de facturation/livraison — déplacées à gauche en JS
+   (functions.php), sous les boutons : carte autonome, arrondie sur
+   les 4 coins (plus de détails/total juste au-dessus dans cette
+   colonne). ─────────────────────────────────────────────────────── */
+.woocommerce-customer-details {
+  margin: 34px 0 0 !important;
+  background: var(--white) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  padding: 26px 30px 30px !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.woocommerce-columns--addresses {
+  display: block !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.woocommerce-column { margin: 0 0 22px !important; padding: 0 !important; background: transparent !important; }
+
+.woocommerce-column__title {
+  font-family: var(--font-body) !important;
+  font-size: 0.72rem !important;
+  font-weight: var(--weight-bold) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: var(--muted) !important;
+  margin: 0 0 8px !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.woocommerce-column address {
+  font-style: normal !important;
+  font-size: 0.92rem !important;
+  color: var(--black) !important;
+  line-height: 1.75 !important;
+}
+
+.woocommerce-column p:not(.woocommerce-column__title) { font-size: 0.9rem !important; color: var(--black) !important; }
+
+/* ─── Colonne gauche : boutons ────────────────────────────────── */
+.bor-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 22px !important;
+  margin-top: 4px !important;
+  flex-wrap: wrap !important;
+}
+.bor-track-btn {
+  display: inline-block !important;
+  padding: 14px 30px !important;
+  background: var(--black) !important;
+  color: var(--white) !important;
+  border-radius: 999px !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.85rem !important;
+  font-weight: var(--weight-semibold) !important;
+  text-decoration: none !important;
+  transition: background 0.18s ease !important;
+}
+.bor-track-btn:hover { background: var(--gold-dark) !important; }
+
+.bor-home-link {
+  font-family: var(--font-body) !important;
+  font-size: 0.85rem !important;
+  font-weight: var(--weight-semibold) !important;
+  color: var(--black) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+.bor-home-link:hover { color: var(--gold-dark) !important; }
+
+/* ─── Colonne droite : carte "Récapitulatif de commande" ─────── */
+/* Effet "ticket" : la marque est déchirée entre les deux cartes via
+   un pseudo-élément à encoches circulaires (couleur du fond de page),
+   comme sur un vrai reçu de caisse. Total + Détails de la commande
+   restent groupés à droite ; seules les adresses passent à gauche. */
+.woocommerce-order-overview {
+  position: relative !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  list-style: none !important;
+  gap: 10px 28px !important;
+  margin: 0 !important;
+  padding: 28px 30px 22px !important;
+  background: var(--white) !important;
+  border: 1px solid var(--border) !important;
+  border-bottom: 1px dashed var(--border) !important;
+  border-radius: var(--radius) var(--radius) 0 0 !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.woocommerce-order-overview::after {
+  content: '' !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: -1px !important;
+  height: 18px !important;
+  transform: translateY(50%) !important;
+  background-image: radial-gradient(circle 9px, var(--gray) 9px, transparent 9.5px) !important;
+  background-size: 26px 18px !important;
+  background-position: -5px center !important;
+  background-repeat: repeat-x !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+/* Spécificité : le CSS natif WooCommerce cible ".woocommerce-js
+   ul.order_details li" (2 classes + 2 types = 0,2,2) et lui impose
+   float:left + une bordure pointillée à droite + des marges/paddings
+   en em — c'est ce qui créait ces traits en pointillés flottants dans
+   le vide une fois la carte passée en flexbox. On chaîne les 3 vraies
+   classes déjà présentes sur ce <ul> (0,3,1) pour gagner et neutraliser
+   proprement ces propriétés plutôt que de les laisser fuiter. */
+.woocommerce-order-overview.woocommerce-thankyou-order-details.order_details li {
+  float: none !important;
+  flex: 0 1 auto !important;
+  text-align: left !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-right: none !important;
+  font-size: 0.7rem !important;
+  color: var(--muted) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.03em !important;
+}
+
+.woocommerce-order-overview.woocommerce-thankyou-order-details.order_details li strong {
+  display: block !important;
+  margin-top: 4px !important;
+  font-size: 0.9rem !important;
+  color: var(--black) !important;
+  font-weight: var(--weight-bold) !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+/* Le total devient la ligne "héro" de la carte : pleine largeur, montant
+   en très gros, badge check + légende "Paiement réussi" (uniquement sur
+   les commandes réussies, détecté via la présence de .bor-hero).
+   Spécificité chaînée (0,4,1) pour passer devant la règle li générale
+   ci-dessus (0,3,1), qui sinon écraserait flex/margin/padding ici. */
+.woocommerce-order-overview.woocommerce-thankyou-order-details.order_details li.woocommerce-order-overview__total {
+  order: -1 !important;
+  flex: 1 1 100% !important;
+  padding-bottom: 14px !important;
+  margin-bottom: 4px !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+.woocommerce-order-overview.woocommerce-thankyou-order-details.order_details li.woocommerce-order-overview__total strong {
+  margin-top: 6px !important;
+  font-size: 2.3rem !important;
+  font-family: var(--font-display) !important;
+  letter-spacing: -0.01em !important;
+}
+.woocommerce-order:has(.bor-hero) .woocommerce-order-overview__total::after {
+  content: 'Paiement réussi !' !important;
+  display: block !important;
+  margin-top: 6px !important;
+  font-size: 0.78rem !important;
+  font-weight: var(--weight-medium) !important;
+  color: var(--gold-dark) !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+.woocommerce-order:has(.bor-hero) .woocommerce-order-overview::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 26px !important;
+  right: 30px !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E"), linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%) !important;
+  background-position: center, center !important;
+  background-size: 20px, cover !important;
+  background-repeat: no-repeat, no-repeat !important;
+  box-shadow: 0 6px 16px rgba(0, 184, 217, 0.35) !important;
+}
+
+/* Reste à droite, juste en dessous du récapitulatif — dernier segment
+   de la carte "ticket" (total → détails). */
+.woocommerce-order-details {
+  position: relative !important;
+  margin: 0 !important;
+  background: var(--white) !important;
+  border: 1px solid var(--border) !important;
+  border-top: none !important;
+  border-radius: 0 0 var(--radius) var(--radius) !important;
+  padding: 22px 30px 30px !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.woocommerce-order-details__title {
+  font-family: var(--font-body) !important;
+  font-size: 0.72rem !important;
+  font-weight: var(--weight-bold) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: var(--muted) !important;
+  margin: 0 0 14px !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+/* Bordure de cellule par défaut du navigateur neutralisée sur le
+   <table> lui-même : sans ce reset, WooCommerce/Astra lui appliquent un
+   cadre de 1px qui l'isole du reste de la carte — le texte semblait
+   "collé" contre ce petit rectangle au lieu de respirer dans la carte. */
+table.woocommerce-table--order-details {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  border: none !important;
+  margin: 0 !important;
+  font-family: var(--font-body) !important;
+}
+table.woocommerce-table--order-details thead { display: none !important; }
+
+table.woocommerce-table--order-details tbody tr { border-bottom: 1px solid var(--border) !important; }
+table.woocommerce-table--order-details td {
+  padding: 14px 4px !important;
+  font-size: 0.88rem !important;
+  border: none !important;
+  vertical-align: middle !important;
+}
+table.woocommerce-table--order-details .product-name { color: var(--black) !important; font-weight: var(--weight-medium) !important; }
+table.woocommerce-table--order-details .product-name .wc-item-meta { margin-top: 4px !important; font-size: 0.78rem !important; color: var(--muted) !important; }
+table.woocommerce-table--order-details .product-total { text-align: right !important; font-weight: var(--weight-semibold) !important; white-space: nowrap !important; }
+
+/* Le "× N" natif de WooCommerce (hors du filtre PHP qui construit
+   .bor-item-row) est remplacé par le badge .bor-item-qty sur la
+   miniature — voir woocommerce_order_item_name dans functions.php. */
+table.woocommerce-table--order-details .product-quantity { display: none !important; }
+
+/* Miniature produit ajoutée via woocommerce_order_item_name (functions.php) */
+.bor-item-row { display: flex !important; align-items: center !important; gap: 12px !important; }
+.bor-item-thumb {
+  position: relative !important;
+  flex-shrink: 0 !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--border) !important;
+  background: var(--gray) !important;
+}
+body .bor-item-thumb img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }
+.bor-item-qty {
+  position: absolute !important;
+  bottom: 2px !important;
+  right: 2px !important;
+  min-width: 15px !important;
+  height: 15px !important;
+  padding: 0 3px !important;
+  border-radius: 999px !important;
+  background: rgba(29, 29, 31, 0.82) !important;
+  color: var(--white) !important;
+  font-size: 0.62rem !important;
+  font-weight: var(--weight-bold) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+.bor-item-name { font-size: 0.88rem !important; }
+.bor-item-name a { color: inherit !important; text-decoration: none !important; }
+
+/* Pas de grille de bordures entre chaque ligne — juste de l'air, comme
+   les lignes "méta" de la carte du haut (numéro/date/paiement). Le
+   <th scope="row"> natif WooCommerce porte une bordure de cellule par
+   défaut du navigateur (jamais neutralisée jusqu'ici, seul le <td> en
+   face l'était) : c'est elle qui dessinait la ligne verticale au milieu
+   du tableau, façon tableur. */
+table.woocommerce-table--order-details tfoot tr { border-bottom: none !important; }
+table.woocommerce-table--order-details tfoot th {
+  text-align: left !important;
+  font-weight: var(--weight-regular) !important;
+  color: var(--muted) !important;
+  font-size: 0.85rem !important;
+  padding: 13px 4px !important;
+  border: none !important;
+}
+table.woocommerce-table--order-details tfoot td {
+  text-align: right !important;
+  font-weight: var(--weight-semibold) !important;
+  font-size: 0.88rem !important;
+  padding: 13px 4px !important;
+  border: none !important;
+}
+table.woocommerce-table--order-details tfoot tr:last-child th,
+table.woocommerce-table--order-details tfoot tr:last-child td {
+  font-size: 1.1rem !important;
+  font-weight: var(--weight-bold) !important;
+  color: var(--black) !important;
+  padding-top: 16px !important;
+  border-top: 1px solid var(--border) !important;
+}
+
+/* Ligne "Statut du paiement" ajoutée via woocommerce_get_order_item_totals
+   (functions.php) — dernière ligne du tableau, mise en avant en cyan. */
+.bor-status-success {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+.woocommerce-order .woocommerce-order-details .bor-status-success {
+  color: var(--gold-dark) !important;
+}
+.bor-status-success svg {
+  width: 16px !important;
+  height: 16px !important;
+  flex-shrink: 0 !important;
+}
+
+/* ════════════════════════════════════════════════════════════
+   PAGE "Validation de la commande" — vérification e-mail invité
+   (WooCommerce protège la page merci : sans session active, un
+   visiteur doit confirmer l'e-mail de la commande avant de la voir)
+   ════════════════════════════════════════════════════════════ */
+
+.woocommerce:has(> .woocommerce-verify-email) {
+  display: block !important;
+  max-width: 440px !important;
+  margin: 64px auto 100px !important;
+  padding: 40px !important;
+  background: var(--white) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-sm) !important;
+  font-family: var(--font-body) !important;
+}
+
+.woocommerce:has(> .woocommerce-verify-email) > p.woocommerce-notice--success {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 0 6px !important;
+  font-size: 1.15rem !important;
+  font-weight: var(--weight-bold) !important;
+  color: var(--black) !important;
+}
+
+.woocommerce-verify-email > p:first-of-type {
+  font-size: 0.88rem !important;
+  color: var(--muted) !important;
+  line-height: 1.6 !important;
+  margin: 0 0 24px !important;
+}
+.woocommerce-verify-email > p:first-of-type a {
+  color: var(--black) !important;
+  font-weight: var(--weight-semibold) !important;
+  text-decoration: underline !important;
+}
+
+.woocommerce-verify-email .form-row { margin: 0 0 18px !important; }
+
+.woocommerce-verify-email label {
+  display: block !important;
+  font-size: 0.72rem !important;
+  font-weight: var(--weight-semibold) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.03em !important;
+  color: var(--muted) !important;
+  margin-bottom: 6px !important;
+}
+.woocommerce-verify-email label .required { color: var(--gold-dark) !important; text-decoration: none !important; }
+
+.woocommerce-verify-email input[type="email"] {
+  width: 100% !important;
+  height: 44px !important;
+  padding: 0 14px !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 10px !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.9rem !important;
+  color: var(--black) !important;
+  background: var(--white) !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  transition: border-color 0.18s ease !important;
+}
+.woocommerce-verify-email input[type="email"]:focus {
+  border-color: var(--black) !important;
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.06) !important;
+}
+
+.woocommerce-verify-email button[name="verify"] {
+  width: 100% !important;
+  height: 48px !important;
+  background: var(--black) !important;
+  color: var(--white) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.9rem !important;
+  font-weight: var(--weight-bold) !important;
+  cursor: pointer !important;
+  transition: background 0.18s ease !important;
+}
+.woocommerce-verify-email button[name="verify"]:hover { background: var(--gold-dark) !important; }
+
+/* ─── Notice "ajouté au panier" (arrivée directe depuis une fiche
+   produit) : le lien "Voir le panier" est redondant, on est déjà au
+   checkout — et compacté pour ne pas allonger la page. La notice
+   FedaPay "Transaction terminée avec succès" qui peut atterrir ici par
+   erreur (redirection post-paiement mal ciblée, bug connu — voir
+   functions.php) est retirée séparément en JS, par contenu, pour ne
+   pas avoir à masquer cette notice légitime en même temps. ────────── */
+.woocommerce-checkout .woocommerce-message .wc-forward {
+  display: none !important;
+}
+.woocommerce-checkout .woocommerce-message {
+  margin: 0 0 20px !important;
+  padding: 12px 16px !important;
+  font-size: 0.85rem !important;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .woocommerce-checkout .woocommerce { padding: 20px 16px 60px !important; }
+  .woocommerce-billing-fields__field-wrapper,
+  .woocommerce-shipping-fields__field-wrapper { grid-template-columns: 1fr !important; }
+  #billing_first_name_field, #billing_last_name_field,
+  #billing_phone_field, #billing_email_field,
+  #billing_city_field, #billing_postcode_field,
+  #shipping_city_field, #shipping_state_field, #shipping_postcode_field {
+    grid-column: 1 / -1 !important;
+  }
+
+  .woocommerce-order { margin: 32px 16px 60px !important; }
+  .bor-cols { flex-direction: column !important; gap: 32px !important; }
+  .bor-hero__title { font-size: 1.5rem !important; }
+
+  .woocommerce:has(> .woocommerce-verify-email) { margin: 32px 16px 60px !important; padding: 28px 22px !important; }
+}
+
+/* Livraison à l'adresse de facturation uniquement : la case "Expédier à
+   une adresse différente ?" (et ses champs) ne sert plus à rien depuis que
+   le formulaire est réduit à une seule adresse. La case reste décochée par
+   défaut, donc WooCommerce utilise bien l'adresse de facturation. */
+.woocommerce-shipping-fields { display: none !important; }
+
+/* Chaque champ remplit sa case de grille : WooCommerce impose sinon
+   ~47 % de largeur aux .form-row-first / .form-row-last, en plus de la
+   moitié déjà donnée par la grille (champs deux fois trop étroits). */
+#customer_details .woocommerce-billing-fields__field-wrapper > .form-row {
+  width: 100% !important;
+  float: none !important;
+}
+
+
+/* ─── Mode de paiement : Mobile Money (par défaut) ou carte bancaire ───────
+   En Mobile Money on garde le formulaire court ; en carte, les champs
+   pays / ville / code postal apparaissent et l'e-mail devient obligatoire
+   (marqué par * à la place de « facultatif »). L'attribut data-bpay est posé
+   sur le <form> par le petit script de functions.php. */
+#customer_details .bpay-extra { display: none !important; }
+form.checkout[data-bpay="card"] #customer_details .bpay-extra { display: block !important; }
+form.checkout[data-bpay="card"] #billing_email_field .optional,
+form.checkout[data-bpay="card"] .bpay-extra .optional { display: none !important; }
+form.checkout[data-bpay="card"] #billing_email_field label::after,
+form.checkout[data-bpay="card"] .bpay-extra label::after { content: " *"; color: var(--gold-dark); }
+
+#customer_details .bpay-choice .woocommerce-input-wrapper { display: flex; gap: 10px; flex-wrap: wrap; }
+#customer_details .bpay-choice input.input-radio {
+  position: absolute; opacity: 0; width: 0 !important; height: 0 !important; pointer-events: none;
+}
+#customer_details .bpay-choice label.radio {
+  flex: 1 1 200px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin: 0 !important;
+  padding: 10px 14px !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--black) !important;
+  font-size: 0.82rem !important;
+  font-weight: var(--weight-semibold) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+#customer_details .bpay-choice input.input-radio:checked + label.radio {
+  border-color: var(--gold-dark) !important;
+  background: rgba(0,184,217,0.06);
+}
+#customer_details .bpay-choice input.input-radio:focus-visible + label.radio { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
+#customer_details .bpay-choice label.radio .required { display: none !important; }
+/* WooCommerce ajoute déjà son propre * sur les champs que son script d'adresse
+   juge obligatoires pour le pays choisi : pas de doublon. */
+form.checkout[data-bpay="card"] .bpay-extra label:has(abbr.required)::after { content: none !important; }

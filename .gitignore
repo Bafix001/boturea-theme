@@ -1,3 +1,6 @@
 .DS_Store
-.vscode/
-wp-config.php
+Thumbs.db
+node_modules/
+vendor/
+.env
+*.log

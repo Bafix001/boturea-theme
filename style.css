@@ -1,5 +1,16 @@
 /*
- Theme Name:   Astra Child
- Template:     astra
- Version:      1.0.0
+Theme Name: Astra Child
+Template: astra
+Version: 1.0.0
+Description: Modern e-commerce homepage for Boturea with organized CSS modules
+Author: Boturea
+*/
+
+/* All CSS is loaded via functions.php with organized modular files:
+   - variables.css (Design tokens & typography)
+   - hero.css (Hero section)
+   - showcase.css (Product showcase slider)
+   - bestsellers.css (Product grid)
+   - feature.css (Feature section)
+   - reassurance.css (Trust signals)
 */

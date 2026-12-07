@@ -1,0 +1,327 @@
+/* ════════════════════════════════════════════════════════════
+   SCROLL-TELLING — Produit épinglé au scroll (style Apple)
+   Préfixe : btsc-
+   ════════════════════════════════════════════════════════════ */
+
+/* Conteneur haut : donne la "durée" du scroll (~3 écrans) */
+.btsc-wrap {
+  position: relative;
+  margin-left: calc(-50vw + 50%);
+  width: 100vw;
+  height: 300vh;
+  background: #0c120e;
+}
+
+/* Scène épinglée */
+.btsc-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px; /* pour le tilt 3D */
+}
+
+/* ── Fond photo (chapitre coque uniquement) ── */
+.btsc-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  will-change: opacity;
+}
+
+.btsc-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  will-change: transform;
+}
+
+/* Halo lumineux */
+.btsc-glow {
+  position: absolute;
+  width: 60vmin;
+  height: 60vmin;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(232, 160, 32, 0.18) 0%,
+    rgba(45, 74, 53, 0.14) 45%,
+    transparent 70%
+  );
+  filter: blur(20px);
+  z-index: 0;
+  opacity: 0; /* révélé par GSAP après le chapitre photo */
+}
+
+/* ── Logo Boturea en filigrane ── */
+.btsc-logo {
+  position: absolute;
+  z-index: 1;
+  width: min(78vmin, 720px);
+  opacity: 0; /* révélé par GSAP (cible : 0.055) */
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+/* ── Produit central ── */
+.btsc-phone {
+  position: relative;
+  z-index: 2;
+  width: min(46vmin, 420px);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+body .btsc-img {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.5));
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Sans JS / avant init : le fond photo + chapitre 1 suffisent,
+   les produits flottants restent masqués */
+
+/* ── Chapitres de texte ── */
+.btsc-chapter {
+  position: absolute;
+  z-index: 3;
+  max-width: 360px;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.btsc-left {
+  left: max(6vw, 40px);
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: left;
+}
+
+.btsc-right {
+  right: max(6vw, 40px);
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: right;
+}
+
+/* Chapitre coque : texte en haut, centré, sur fond photo clair */
+.btsc-top {
+  left: 50%;
+  top: max(7vh, 72px);
+  transform: translateX(-50%);
+  text-align: center;
+  max-width: 520px;
+}
+
+.btsc-top .btsc-h {
+  color: #14201a;
+}
+
+.btsc-top .btsc-h em {
+  color: var(--gold-dark, #b57708);
+}
+
+.btsc-top .btsc-p {
+  color: rgba(12, 18, 14, 0.72);
+}
+
+/* Sans JS : premier chapitre visible */
+.btsc-stage:not(.btsc-ready) .btsc-chapter-0 {
+  opacity: 1;
+  visibility: visible;
+}
+
+.btsc-kicker {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.btsc-h {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.4vw, 48px);
+  font-weight: var(--weight-extrabold);
+  color: #fff;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+}
+
+.btsc-h em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.btsc-p {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ── Final (CTA) ── */
+.btsc-final {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 10vh;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.btsc-h-final {
+  font-size: clamp(28px, 3vw, 42px);
+  margin: 0;
+}
+
+/* ── Points de progression ── */
+.btsc-dots {
+  position: absolute;
+  z-index: 5;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btsc-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.btsc-dot.active {
+  background: var(--gold);
+  transform: scale(1.5);
+}
+
+/* ── Préférence "réduire les animations" : version statique ── */
+@media (prefers-reduced-motion: reduce) {
+  .btsc-wrap {
+    height: auto;
+  }
+  .btsc-stage {
+    position: relative;
+    height: auto;
+    min-height: 80vh;
+    padding: 80px 24px;
+  }
+  .btsc-bg {
+    display: none;
+  }
+  .btsc-glow {
+    opacity: 1;
+  }
+  .btsc-img-0 {
+    opacity: 1;
+  }
+  .btsc-top .btsc-h {
+    color: #fff;
+  }
+  .btsc-top .btsc-h em {
+    color: var(--gold);
+  }
+  .btsc-top .btsc-p {
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .btsc-chapter,
+  .btsc-final {
+    position: relative;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    inset: auto;
+    margin: 24px auto;
+    text-align: center;
+  }
+  .btsc-dots {
+    display: none;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ════════════════════════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+  .btsc-wrap {
+    height: 280vh;
+  }
+  .btsc-phone {
+    width: min(52vmin, 340px);
+    /* Produit remonté pour laisser la place au texte en bas */
+    transform: translateY(-12vh);
+  }
+  /* Chapitre coque : reste en haut, plus compact */
+  .btsc-top {
+    top: 6vh;
+    max-width: min(86vw, 420px);
+  }
+  /* Chapitres en bas, centrés (plus de place sur les côtés) */
+  .btsc-left,
+  .btsc-right {
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: 9vh;
+    transform: translateX(-50%);
+    text-align: center;
+    max-width: min(86vw, 420px);
+  }
+  .btsc-h {
+    font-size: clamp(26px, 6.5vw, 38px);
+  }
+  .btsc-p {
+    font-size: 14px;
+  }
+  .btsc-dots {
+    right: 14px;
+  }
+  .btsc-final {
+    bottom: 8vh;
+    width: 90vw;
+  }
+}
+
+@media (max-width: 480px) {
+  .btsc-wrap {
+    height: 260vh;
+  }
+  .btsc-h {
+    font-size: clamp(24px, 7vw, 32px);
+  }
+  .btsc-kicker {
+    font-size: 10px;
+  }
+}

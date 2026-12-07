@@ -1,0 +1,101 @@
+/* ════════════════════════════════════════════════════════════
+   PAGES LÉGALES — Boturea
+   ════════════════════════════════════════════════════════════ */
+
+.bleg-page {
+  background: var(--gray);
+  padding: 40px 24px 100px;
+}
+
+.bleg-doc {
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: clamp(28px, 5vw, 56px);
+  box-sizing: border-box;
+}
+
+.bleg-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: var(--weight-bold);
+  color: var(--black);
+  letter-spacing: -0.02em;
+  margin: 0 0 28px;
+}
+
+.bleg-content {
+  font-family: var(--font-body);
+  color: var(--black);
+  line-height: 1.75;
+  font-size: 0.95rem;
+}
+
+.bleg-content > *:first-child { margin-top: 0; }
+
+.bleg-content p {
+  margin: 0 0 18px;
+}
+
+.bleg-content p.bleg-updated {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: var(--weight-semibold);
+  margin: -12px 0 28px;
+}
+
+.bleg-content h2 {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: var(--weight-bold);
+  color: var(--black);
+  letter-spacing: -0.01em;
+  margin: 36px 0 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.bleg-content h3 {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: var(--weight-semibold);
+  color: var(--black);
+  margin: 22px 0 10px;
+}
+
+.bleg-content ul {
+  margin: 0 0 18px;
+  padding-left: 20px;
+}
+
+.bleg-content li {
+  margin-bottom: 8px;
+  color: var(--black);
+}
+
+.bleg-content strong { font-weight: var(--weight-semibold); }
+
+.bleg-content a {
+  color: var(--gold-dark);
+  text-decoration: underline;
+}
+.bleg-content a:hover { color: var(--black); }
+
+.bleg-content hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 32px 0;
+}
+
+.bleg-content .bleg-footer-note {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .bleg-page { padding: 24px 16px 60px; }
+  .bleg-doc { padding: 24px 18px; border-radius: 16px; }
+}

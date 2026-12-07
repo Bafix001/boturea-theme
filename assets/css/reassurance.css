@@ -1,0 +1,184 @@
+/* ════════════════════════════════════════════════════════════
+   REASSURANCE SECTION - Clean & Elegant
+   ════════════════════════════════════════════════════════════ */
+
+.btr-reassurance {
+  background: var(--gray);
+  border-top: 1px solid var(--border);
+  margin-left: calc(-50vw + 50%);
+  width: 100vw;
+}
+
+.btr-reassurance__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 48px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.btr-reassurance__item {
+  text-align: center;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Icon wrapper */
+.btr-reassurance__icon-wrap {
+  width: 80px;
+  height: 80px;
+  border-radius: 24px;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.btr-reassurance__item:hover .btr-reassurance__icon-wrap {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 32px rgba(45, 74, 53, 0.1);
+}
+
+.btr-reassurance__icon {
+  width: 40px;
+  height: 40px;
+}
+
+/* Text */
+.btr-reassurance__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: var(--weight-bold);
+  color: var(--black);
+  margin: 0;
+}
+
+.btr-reassurance__desc {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 220px;
+}
+
+/* Divider */
+.btr-reassurance__divider {
+  width: 1px;
+  height: 64px;
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.1) 30%, rgba(0, 0, 0, 0.1) 70%, transparent);
+  flex-shrink: 0;
+}
+
+/* ════════════════════════════════════════════════════════════
+   RESPONSIVE REASSURANCE
+   ════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1100px) {
+  .btr-reassurance__inner {
+    padding: 64px 32px;
+  }
+  .btr-reassurance__item {
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 960px) {
+  .btr-reassurance__inner {
+    padding: 64px 24px;
+  }
+  .btr-reassurance__item {
+    padding: 0 8px;
+  }
+  .btr-reassurance__title {
+    font-size: 1.1rem;
+  }
+  .btr-reassurance__desc {
+    font-size: 13px;
+    max-width: 180px;
+  }
+  .btr-reassurance__icon-wrap {
+    width: 72px;
+    height: 72px;
+  }
+  .btr-reassurance__divider {
+    height: 56px;
+  }
+}
+
+@media (max-width: 768px) {
+  .btr-reassurance__inner {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 32px;
+    padding: 56px 24px;
+  }
+  .btr-reassurance__item {
+    padding: 0;
+  }
+  .btr-reassurance__divider {
+    width: 1px;
+    height: 48px;
+  }
+  .btr-reassurance__title {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .btr-reassurance {
+    border-top: none;
+  }
+  .btr-reassurance__inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 56px 18px;
+  }
+  .btr-reassurance__divider {
+    width: 56px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.1) 30%, rgba(0, 0, 0, 0.1) 70%, transparent);
+    margin: 0 auto;
+  }
+  .btr-reassurance__item {
+    padding: 0;
+  }
+  .btr-reassurance__icon-wrap {
+    width: 64px;
+    height: 64px;
+  }
+  .btr-reassurance__title {
+    font-size: 1rem;
+  }
+  .btr-reassurance__desc {
+    font-size: 13px;
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .btr-reassurance__inner {
+    padding: 48px 14px;
+    gap: 24px;
+  }
+  .btr-reassurance__icon-wrap {
+    width: 56px;
+    height: 56px;
+  }
+  .btr-reassurance__icon {
+    width: 32px;
+    height: 32px;
+  }
+  .btr-reassurance__title {
+    font-size: 0.95rem;
+  }
+  .btr-reassurance__desc {
+    font-size: 12px;
+  }
+}

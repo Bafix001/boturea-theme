@@ -1,0 +1,344 @@
+/* ════════════════════════════════════════════════════════════
+   PAGE PANIER — Style Boturea
+   ════════════════════════════════════════════════════════════ */
+
+.woocommerce-cart .site-content,
+.woocommerce-cart #primary,
+.woocommerce-cart #main {
+  background: var(--gray) !important;
+}
+
+/* Masquer le titre "Panier" d'Astra */
+.woocommerce-cart .entry-title { display: none !important; }
+
+/* Notices "Transaction terminée avec succès" injectées par FedaPay
+   quand la redirection post-paiement atterrit sur le panier au lieu
+   de la page de confirmation — à corriger côté redirection FedaPay,
+   ceci masque juste le symptôme en attendant. */
+.woocommerce-cart .woocommerce-message,
+.woocommerce-cart .woocommerce-notice--success {
+  display: none !important;
+}
+
+/* ─── Wrapper ────────────────────────────────────────────────── */
+.woocommerce-cart .woocommerce {
+  max-width: 1200px !important;
+  margin: 32px auto 80px !important;
+  padding: 0 40px !important;
+  box-sizing: border-box !important;
+}
+
+/* ─── En-tête page ───────────────────────────────────────────── */
+.woocommerce-cart .woocommerce::before {
+  content: 'Mon Panier';
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: var(--weight-bold);
+  color: var(--black);
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+/* ─── Layout : table + totaux ────────────────────────────────── */
+.woocommerce-cart-form {
+  background: var(--white) !important;
+  border-radius: 20px !important;
+  border: 1px solid var(--border) !important;
+  overflow: hidden !important;
+  margin-bottom: 24px !important;
+}
+
+/* ─── Tableau panier ─────────────────────────────────────────── */
+.woocommerce-cart-form table.shop_table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-family: var(--font-body) !important;
+}
+
+/* Header */
+.woocommerce-cart-form table.shop_table thead th {
+  padding: 14px 20px !important;
+  font-size: 0.68rem !important;
+  font-weight: var(--weight-semibold) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.09em !important;
+  color: var(--muted) !important;
+  background: var(--gray) !important;
+  border-bottom: 1px solid var(--border) !important;
+  text-align: left !important;
+}
+
+.woocommerce-cart-form table.shop_table thead th.product-remove { width: 40px !important; }
+.woocommerce-cart-form table.shop_table thead th.product-thumbnail { width: 90px !important; }
+
+/* Lignes */
+.woocommerce-cart-form table.shop_table tbody tr {
+  border-bottom: 1px solid var(--border) !important;
+  transition: background 0.15s ease !important;
+}
+
+.woocommerce-cart-form table.shop_table tbody tr:last-of-type { border-bottom: none !important; }
+.woocommerce-cart-form table.shop_table tbody tr:hover { background: #fafafa !important; }
+
+.woocommerce-cart-form table.shop_table td {
+  padding: 20px !important;
+  vertical-align: middle !important;
+}
+
+/* Bouton supprimer */
+.woocommerce-cart-form table td.product-remove a.remove {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: var(--gray) !important;
+  color: var(--muted) !important;
+  font-size: 1rem !important;
+  text-decoration: none !important;
+  transition: background 0.18s ease, color 0.18s ease !important;
+  line-height: 1 !important;
+}
+
+.woocommerce-cart-form table td.product-remove a.remove:hover {
+  background: rgba(239,68,68,0.1) !important;
+  color: #dc2626 !important;
+}
+
+/* Image produit */
+.woocommerce-cart-form table td.product-thumbnail img {
+  width: 72px !important;
+  height: 72px !important;
+  object-fit: contain !important;
+  border-radius: 10px !important;
+  background: var(--gray) !important;
+  padding: 8px !important;
+  display: block !important;
+}
+
+/* Nom produit */
+.woocommerce-cart-form table td.product-name a {
+  font-family: var(--font-body) !important;
+  font-size: 0.9rem !important;
+  font-weight: var(--weight-semibold) !important;
+  color: var(--black) !important;
+  text-decoration: none !important;
+  letter-spacing: -0.01em !important;
+}
+
+.woocommerce-cart-form table td.product-name a:hover { color: var(--g) !important; }
+
+/* Variations sous le nom */
+.woocommerce-cart-form .variation {
+  font-size: 0.78rem !important;
+  color: var(--muted) !important;
+  margin-top: 4px !important;
+}
+
+/* Prix */
+.woocommerce-cart-form table td.product-price,
+.woocommerce-cart-form table td.product-subtotal {
+  font-family: var(--font-body) !important;
+  font-size: 0.9rem !important;
+  font-weight: var(--weight-semibold) !important;
+  color: var(--black) !important;
+}
+
+/* Quantité */
+.woocommerce-cart-form table td.product-quantity input.qty {
+  width: 60px !important;
+  height: 38px !important;
+  text-align: center !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 8px !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.9rem !important;
+  color: var(--black) !important;
+  background: var(--gray) !important;
+  outline: none !important;
+}
+
+.woocommerce-cart-form table td.product-quantity input.qty:focus {
+  border-color: var(--g) !important;
+  background: var(--white) !important;
+}
+
+/* Footer du tableau (coupon + mettre à jour) */
+.woocommerce-cart-form table tfoot td {
+  padding: 16px 20px !important;
+  border-top: 1px solid var(--border) !important;
+}
+
+.woocommerce-cart-form #coupon_code {
+  height: 40px !important;
+  padding: 0 14px !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 8px !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.875rem !important;
+  outline: none !important;
+  background: var(--gray) !important;
+}
+
+.woocommerce-cart-form #coupon_code:focus {
+  border-color: var(--g) !important;
+  background: var(--white) !important;
+}
+
+.woocommerce-cart-form .coupon .button,
+.woocommerce-cart-form [name="update_cart"] {
+  height: 40px !important;
+  padding: 0 18px !important;
+  border-radius: 8px !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.82rem !important;
+  font-weight: var(--weight-semibold) !important;
+  border: 1.5px solid var(--border) !important;
+  background: var(--white) !important;
+  color: var(--black) !important;
+  cursor: pointer !important;
+  transition: all 0.18s ease !important;
+}
+
+.woocommerce-cart-form .coupon .button:hover,
+.woocommerce-cart-form [name="update_cart"]:hover {
+  background: var(--g) !important;
+  border-color: var(--g) !important;
+  color: var(--white) !important;
+}
+
+/* ─── Totaux panier ──────────────────────────────────────────── */
+.cart-collaterals {
+  display: flex !important;
+  justify-content: flex-end !important;
+}
+
+.cart-collaterals .cart_totals {
+  width: 100% !important;
+  max-width: 420px !important;
+  background: var(--white) !important;
+  border-radius: 20px !important;
+  border: 1px solid var(--border) !important;
+  overflow: hidden !important;
+}
+
+.cart_totals h2 {
+  font-family: var(--font-body) !important;
+  font-size: 0.7rem !important;
+  font-weight: var(--weight-semibold) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.09em !important;
+  color: var(--muted) !important;
+  margin: 0 !important;
+  padding: 16px 24px !important;
+  background: var(--gray) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.cart_totals table.shop_table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+}
+
+.cart_totals table.shop_table tr {
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.cart_totals table.shop_table tr:last-child { border-bottom: none !important; }
+
+.cart_totals table.shop_table th {
+  padding: 14px 24px !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.82rem !important;
+  font-weight: var(--weight-medium) !important;
+  color: var(--muted) !important;
+  text-align: left !important;
+  width: 40% !important;
+}
+
+.cart_totals table.shop_table td {
+  padding: 14px 24px !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.9rem !important;
+  font-weight: var(--weight-semibold) !important;
+  color: var(--black) !important;
+  text-align: right !important;
+}
+
+/* Total final */
+.cart_totals table.shop_table tr.order-total th,
+.cart_totals table.shop_table tr.order-total td {
+  font-size: 1.1rem !important;
+  font-weight: var(--weight-bold) !important;
+  color: var(--black) !important;
+  padding: 18px 24px !important;
+}
+
+/* Bouton commander */
+.cart_totals .wc-proceed-to-checkout {
+  padding: 16px 24px !important;
+}
+
+.cart_totals .wc-proceed-to-checkout .checkout-button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 52px !important;
+  background: var(--g) !important;
+  color: var(--white) !important;
+  border: none !important;
+  border-radius: 14px !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.95rem !important;
+  font-weight: var(--weight-bold) !important;
+  letter-spacing: 0.02em !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transition: background 0.22s ease, transform 0.15s ease !important;
+}
+
+.cart_totals .wc-proceed-to-checkout .checkout-button:hover {
+  background: var(--gold) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ─── Panier vide ────────────────────────────────────────────── */
+.woocommerce-cart .cart-empty {
+  text-align: center !important;
+  padding: 60px 40px !important;
+  font-family: var(--font-body) !important;
+  font-size: 1rem !important;
+  color: var(--muted) !important;
+  background: var(--white) !important;
+  border-radius: 20px !important;
+  border: 1px solid var(--border) !important;
+}
+
+.woocommerce-cart .return-to-shop .button {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 12px 28px !important;
+  background: var(--g) !important;
+  color: var(--white) !important;
+  border-radius: 10px !important;
+  font-family: var(--font-body) !important;
+  font-weight: var(--weight-semibold) !important;
+  text-decoration: none !important;
+  margin-top: 16px !important;
+  transition: background 0.2s ease !important;
+}
+
+.woocommerce-cart .return-to-shop .button:hover { background: var(--gold) !important; color: var(--white) !important; }
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .woocommerce-cart .woocommerce { padding: 0 16px 60px !important; }
+  .cart-collaterals .cart_totals { max-width: 100% !important; }
+  .woocommerce-cart-form table thead { display: none !important; }
+  .woocommerce-cart-form table td { display: block !important; padding: 10px 16px !important; }
+  .woocommerce-cart-form table tr { border-bottom: 2px solid var(--border) !important; }
+}

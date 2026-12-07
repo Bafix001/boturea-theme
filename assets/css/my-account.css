@@ -1,0 +1,837 @@
+/* ═══════════════════════════════════════════════════════════
+   BOTUREA MY ACCOUNT - LOGIN & DASHBOARD
+   ═══════════════════════════════════════════════════════════ */
+
+/* ───────────────────────────────────────────────────────────
+   LOGIN PAGE STYLES
+   ─────────────────────────────────────────────────────────── */
+
+.boturea-login-wrap {
+  background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+  padding: 80px 24px;
+  min-height: 100vh;
+}
+
+.boturea-login-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+/* COLONNE GAUCHE */
+.boturea-login-form-col {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 60px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+}
+
+.boturea-login-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #000;
+  margin: 0 0 40px;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+/* BOUTONS SOCIAUX */
+.boturea-social-login {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.boturea-social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-radius: 50px;
+  border: 2px solid transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.05em;
+}
+
+.boturea-social-btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.boturea-social-facebook {
+  background: #1877f2;
+  color: #fff;
+}
+
+.boturea-social-facebook:hover {
+  background: #0a66c2;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(24, 119, 242, 0.3);
+}
+
+.boturea-social-google {
+  background: #fff;
+  color: #1f2937;
+  border-color: #e5e7eb;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.boturea-social-google:hover {
+  border-color: #000;
+  background: #f9f9f9;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* DIVIDER */
+.boturea-login-divider {
+  position: relative;
+  text-align: center;
+  margin: 32px 0;
+  color: #999;
+  font-size: 0.85rem;
+}
+
+.boturea-login-divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #e8e8e8;
+  z-index: 0;
+}
+
+.boturea-login-divider span {
+  position: relative;
+  background: #fff;
+  padding: 0 16px;
+}
+
+/* FORM FIELDS */
+.boturea-login-form-col .woocommerce-form-row {
+  margin-bottom: 20px !important;
+}
+
+.boturea-login-form-col label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10px;
+  text-transform: capitalize;
+}
+
+.boturea-login-form-col input[type="email"],
+.boturea-login-form-col input[type="password"],
+.boturea-login-form-col input[type="text"] {
+  width: 100% !important;
+  padding: 14px 16px !important;
+  border: 1.5px solid #ddd !important;
+  border-radius: 12px !important;
+  font-size: 0.95rem !important;
+  color: #000 !important;
+  background: #fff !important;
+  transition: all 0.2s ease !important;
+  box-sizing: border-box !important;
+}
+
+.boturea-login-form-col input[type="email"]:focus,
+.boturea-login-form-col input[type="password"]:focus {
+  outline: none !important;
+  border-color: #000 !important;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* SUBMIT BUTTON */
+.boturea-login-form-col .woocommerce-form-login__submit,
+.boturea-login-form-col button[type="submit"] {
+  width: 100% !important;
+  padding: 16px 24px !important;
+  background: #000 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 50px !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  margin-top: 8px !important;
+}
+
+.boturea-login-form-col .woocommerce-form-login__submit:hover {
+  background: #333 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* LOST PASSWORD */
+.boturea-login-form-col .woocommerce-LostPassword a {
+  font-size: 0.85rem;
+  color: #000;
+  text-decoration: underline;
+  margin-top: 12px;
+  display: inline-block;
+  transition: color 0.2s ease;
+}
+
+.boturea-login-form-col .woocommerce-LostPassword a:hover {
+  color: #666;
+}
+
+/* COLONNE DROITE */
+.boturea-signup-col {
+  padding: 40px 0;
+}
+
+.boturea-signup-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #000;
+  margin: 0 0 32px;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.boturea-signup-intro {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.6;
+  margin: 0 0 28px;
+}
+
+.boturea-signup-benefits {
+  list-style: none;
+  margin: 0 0 32px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.boturea-signup-benefits li {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.6;
+  padding-left: 24px;
+  position: relative;
+}
+
+.boturea-signup-benefits li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #000;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.boturea-signup-btn {
+  display: inline-block;
+  padding: 16px 48px;
+  background: #000;
+  color: #fff;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.boturea-signup-btn:hover {
+  background: #333;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* ───────────────────────────────────────────────────────────
+   DASHBOARD STYLES (V2)
+   ─────────────────────────────────────────────────────────── */
+
+.boturea-dashboard-v2 {
+  background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+  padding: 60px 24px;
+  min-height: 100vh;
+}
+
+.boturea-dashboard-header-v2 {
+  max-width: 1400px;
+  margin: 0 auto 40px;
+}
+
+.boturea-dashboard-hello {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #000;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.boturea-dashboard-main-v2 {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* SIDEBAR */
+.boturea-sidebar-v2 {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.boturea-profile-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.boturea-profile-avatar {
+  margin-bottom: 16px;
+}
+
+.boturea-profile-avatar img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: block;
+  margin: 0 auto;
+  border: 3px solid #f0f0f0;
+}
+
+.boturea-profile-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #000;
+  margin: 12px 0 4px;
+}
+
+.boturea-profile-email {
+  color: #888;
+  font-size: 0.85rem;
+}
+
+/* MENU TOGGLE */
+.boturea-menu-toggle {
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s ease;
+}
+
+.boturea-menu-toggle:hover {
+  background: #333;
+}
+
+/* NAVIGATION */
+.boturea-nav-v2 {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.boturea-nav-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.boturea-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  color: #666;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border-left: 4px solid transparent;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.boturea-nav-item svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+}
+
+.boturea-nav-item:hover {
+  background: #f9f9f9;
+  color: #000;
+  border-left-color: #000;
+}
+
+.boturea-nav-item.active {
+  background: #f0f0f0;
+  color: #000;
+  border-left-color: #000;
+  font-weight: 600;
+}
+
+.boturea-nav-logout {
+  color: #c41e3a;
+  border-top: 1px solid #e8e8e8;
+  margin-top: auto;
+}
+
+.boturea-nav-logout:hover {
+  background: #fff0f0;
+  border-left-color: #c41e3a;
+}
+
+/* MAIN CONTENT */
+.boturea-content-v2 {
+  background: #fff;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.boturea-content-card {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.boturea-content-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #000;
+  margin: 0 0 32px;
+  letter-spacing: -0.01em;
+}
+
+/* STATS GRID */
+.boturea-stats-grid-v2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.boturea-stat-box {
+  background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+  border: 1.5px solid #e8e8e8;
+  border-radius: 16px;
+  padding: 28px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.boturea-stat-box:hover {
+  border-color: #000;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.boturea-stat-icon-box {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+.boturea-stat-label {
+  font-size: 0.8rem;
+  color: #888;
+  margin: 0 0 8px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.boturea-stat-number {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #000;
+  margin: 0;
+}
+
+/* ACTIVITY */
+.boturea-activity-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 20px !important;
+}
+
+.boturea-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.boturea-activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  background: #f9f9f9;
+  border-radius: 12px;
+  border-left: 4px solid #000;
+  transition: all 0.2s ease;
+}
+
+.boturea-activity-item:hover {
+  background: #f0f0f0;
+  transform: translateX(4px);
+}
+
+.boturea-activity-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #000;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.boturea-activity-content {
+  flex: 1;
+}
+
+.boturea-activity-content strong {
+  display: block;
+  color: #000;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.boturea-activity-content small {
+  color: #888;
+  font-size: 0.85rem;
+}
+
+.boturea-activity-status {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #666;
+  padding: 4px 12px;
+  background: #e8e8e8;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* ORDERS TABLE */
+.boturea-orders-table {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid #e8e8e8;
+  margin-bottom: 32px;
+}
+
+.boturea-orders-table table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.boturea-orders-table thead {
+  background: #f9f9f9;
+  border-bottom: 2px solid #e8e8e8;
+}
+
+.boturea-orders-table th {
+  padding: 16px;
+  text-align: left;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.boturea-orders-table td {
+  padding: 16px;
+  border-bottom: 1px solid #e8e8e8;
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.boturea-orders-table tbody tr:hover {
+  background: #f9f9f9;
+}
+
+.boturea-link {
+  color: #000;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.boturea-link:hover {
+  color: #666;
+}
+
+/* BADGES */
+.boturea-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.boturea-badge-completed,
+.boturea-badge-processing {
+  background: #d4edda;
+  color: #155724;
+}
+
+.boturea-badge-pending,
+.boturea-badge-on-hold {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.boturea-badge-failed,
+.boturea-badge-cancelled {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* BUTTONS */
+.boturea-btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.boturea-btn-primary {
+  background: #000;
+  color: #fff;
+  margin-right: 12px;
+}
+
+.boturea-btn-primary:hover {
+  background: #333;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.boturea-btn-secondary {
+  background: #f0f0f0;
+  color: #000;
+  border: 1.5px solid #e8e8e8;
+}
+
+.boturea-btn-secondary:hover {
+  background: #e8e8e8;
+  border-color: #000;
+}
+
+/* ACTION BUTTONS */
+.boturea-action-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* EMPTY STATE */
+.boturea-empty-msg {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.boturea-empty-msg a {
+  color: #000;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ───────────────────────────────────────────────────────────
+   RESPONSIVE
+   ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .boturea-dashboard-main-v2 {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .boturea-sidebar-v2 {
+    flex-direction: row;
+  }
+
+  .boturea-profile-card {
+    flex: 1;
+  }
+
+  .boturea-nav-v2 {
+    flex: 1;
+  }
+
+  .boturea-nav-items {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .boturea-nav-item {
+    flex-shrink: 0;
+    border-left: none;
+    border-bottom: 4px solid transparent;
+    padding: 12px 16px;
+  }
+
+  .boturea-nav-item:hover,
+  .boturea-nav-item.active {
+    border-left: none;
+    border-bottom-color: #000;
+  }
+}
+
+@media (max-width: 768px) {
+  .boturea-login-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .boturea-login-form-col {
+    padding: 40px;
+  }
+
+  .boturea-signup-col {
+    padding: 20px 0;
+  }
+
+  .boturea-dashboard-v2 {
+    padding: 40px 16px;
+  }
+
+  .boturea-dashboard-hello {
+    font-size: 1.4rem;
+  }
+
+  .boturea-content-v2 {
+    padding: 32px 24px;
+  }
+
+  .boturea-stats-grid-v2 {
+    grid-template-columns: 1fr;
+  }
+
+  .boturea-sidebar-v2 {
+    flex-direction: column;
+  }
+
+  .boturea-nav-items {
+    flex-direction: column;
+  }
+
+  .boturea-nav-item {
+    border-left: 4px solid transparent;
+    border-bottom: none;
+    padding: 16px 20px;
+  }
+
+  .boturea-nav-item:hover,
+  .boturea-nav-item.active {
+    border-left-color: #000;
+    border-bottom: none;
+  }
+
+  .boturea-action-buttons {
+    flex-direction: column;
+  }
+
+  .boturea-btn {
+    width: 100%;
+  }
+
+  .boturea-btn-primary {
+    margin-right: 0;
+  }
+
+  .boturea-orders-table th,
+  .boturea-orders-table td {
+    padding: 12px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .boturea-login-wrap {
+    padding: 40px 16px;
+  }
+
+  .boturea-login-form-col {
+    padding: 32px 20px;
+    border-radius: 16px;
+  }
+
+  .boturea-dashboard-v2 {
+    padding: 24px 12px;
+  }
+
+  .boturea-dashboard-hello {
+    font-size: 1.2rem;
+  }
+
+  .boturea-content-v2 {
+    padding: 24px 16px;
+  }
+
+  .boturea-stat-box {
+    padding: 20px;
+  }
+
+  .boturea-stat-number {
+    font-size: 1.5rem;
+  }
+}
+
+/* Hide default WooCommerce account nav */
+.woocommerce-account .woocommerce-MyAccount-navigation {
+  display: none !important;
+}
+
+/* Reset WooCommerce account page container */
+.woocommerce-account .woocommerce-MyAccount-content {
+  width: 100% !important;
+}
+
+.woocommerce div.woocommerce-message,
+.woocommerce div.woocommerce-error,
+.woocommerce div.woocommerce-info,
+.woocommerce div.woocommerce-notice {
+  margin-bottom: 24px;
+}
