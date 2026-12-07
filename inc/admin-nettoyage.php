@@ -74,13 +74,13 @@ function boturea_nettoyage_page() {
 
       <h2>0. Nouvelles coques design (<?php echo count( $todo ); ?> à créer)</h2>
       <?php if ( $todo ) : ?>
-        <p>Crée un produit simple par image, en <strong>brouillon</strong>, avec photo, modèle de téléphone, catégorie, description et prix provisoire. Tu vérifies puis tu publies dans Produits.</p>
+        <p>Crée un produit simple par image, directement <strong>en ligne</strong>, avec photo, modèle de téléphone, catégorie, description et prix provisoire. Tu pourras ensuite changer prix et textes dans Produits.</p>
         <ul><?php foreach ( $todo as $t ) echo '<li>' . esc_html( $t['style']['name'] . ' : ' . $t['design'] . ' (' . $t['modele'] . ')' ) . '</li>'; ?></ul>
         <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
           <?php wp_nonce_field( 'boturea_create_designs' ); ?>
           <input type="hidden" name="action" value="boturea_create_designs">
           <p><label>Prix provisoire (FCFA) : <input type="number" name="price" value="10000" min="0" step="1" required></label></p>
-          <?php submit_button( 'Créer ces produits (brouillon)', 'primary', 'submit', false ); ?>
+          <?php submit_button( 'Créer et mettre en ligne', 'primary', 'submit', false ); ?>
         </form>
       <?php else : ?><p>✅ Fait.</p><?php endif; ?>
 
@@ -176,7 +176,7 @@ add_action( 'admin_post_boturea_create_designs', function () {
         $r      = wp_insert_term( 'Collections de Design', 'product_cat', [ 'slug' => 'collections-de-design' ] );
         $parent = get_term( $r['term_id'], 'product_cat' );
     }
-    $modele_names = [ 'iphone-17-pro' => 'iPhone 17 Pro', 'samsung-galaxy-s26' => 'Samsung Galaxy S26' ];
+    $modele_names = [ 'iphone-17-pro' => 'iPhone 17 Pro', 'samsung-galaxy-s26-ultra' => 'Samsung Galaxy S26 Ultra' ];
     $attr_id      = wc_attribute_taxonomy_id_by_name( 'modele' );
     $n = 0;
 
@@ -210,7 +210,7 @@ add_action( 'admin_post_boturea_create_designs', function () {
 
         $p = new WC_Product_Simple();
         $p->set_name( $name );
-        $p->set_status( 'draft' );
+        $p->set_status( 'publish' );
         $p->set_regular_price( (string) $price );
         $p->set_image_id( $image_id );
         if ( $cat ) $p->set_category_ids( [ (int) $cat->term_id ] );

@@ -39,7 +39,7 @@ function boturea_design_catalog() {
                 'heritage-abomey.jpg'      => [ 'Abomey', 'iphone-17-pro' ],
                 'heritage-amazone.jpg'     => [ 'Amazone', 'iphone-17-pro' ],
                 'heritage-egungun.jpg'     => [ 'Egoun-goun', 'iphone-17-pro' ],
-                'heritage-egungun-s26.jpg' => [ 'Egoun-goun', 'samsung-galaxy-s26' ],
+                'heritage-egungun-s26.jpg' => [ 'Egoun-goun', 'samsung-galaxy-s26-ultra' ],
             ],
         ],
     ];
