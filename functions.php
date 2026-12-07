@@ -1510,12 +1510,8 @@ function boturea_inject_nav() {
     <!-- Liens desktop -->
     <ul class="boturea-nav__links">
 
-      <li class="bn-has-sub">
+      <li>
         <a href="<?php echo esc_url( $url_coques ); ?>">Coques</a>
-        <ul class="bn-sub">
-          <li><a href="<?php echo esc_url( add_query_arg( 'marque', 'iphone', $url_coques ) ); ?>">iPhone</a></li>
-          <li><a href="<?php echo esc_url( add_query_arg( 'marque', 'samsung', $url_coques ) ); ?>">Samsung</a></li>
-        </ul>
       </li>
 
       <li>
@@ -1606,8 +1602,6 @@ function boturea_inject_nav() {
       <!-- Coques -->
       <li>
         <a href="<?php echo esc_url( $url_coques ); ?>">Coques</a>
-        <a class="bn-mobile-sub" href="<?php echo esc_url( add_query_arg( 'marque', 'iphone', $url_coques ) ); ?>">iPhone</a>
-        <a class="bn-mobile-sub" href="<?php echo esc_url( add_query_arg( 'marque', 'samsung', $url_coques ) ); ?>">Samsung</a>
       </li>
 
       <!-- Accessoires -->
