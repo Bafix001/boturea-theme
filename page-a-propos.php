@@ -140,12 +140,9 @@ boturea_breadcrumb();
           Voir les collections →
         </a>
       </div>
-      <div class="bap-designer__visual">
-        <div class="bap-designer__img bap-designer__img--1">
-          <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/banniere/section-main.jpg' ); ?>" alt="Coques Boturea avec dragonne, plusieurs coloris" loading="lazy" />
-        </div>
-        <div class="bap-designer__img bap-designer__img--2">
-          <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/banniere/section-main-2.jpg' ); ?>" alt="Coques Boturea tissées MagSafe" loading="lazy" />
+      <div class="bap-designer__visual bap-designer__visual--single">
+        <div class="bap-designer__img">
+          <img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/collections/accessoire.jpg' ); ?>" alt="Accessoires Boturea : porte-cartes MagSafe, verre trempé et coque" loading="lazy" />
         </div>
       </div>
     </div>

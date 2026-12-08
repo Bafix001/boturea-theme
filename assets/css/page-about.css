@@ -374,6 +374,10 @@ body .bap-designer__img img {
 
 .bap-designer__img:hover img { transform: scale(1.06); }
 
+/* Une seule image (accessoires), affichée en entier sans être recadrée. */
+.bap-designer__visual--single { display: block; height: auto; }
+.bap-designer__visual--single .bap-designer__img { aspect-ratio: 1920 / 900; }
+
 /* ─── STATS ──────────────────────────────────────────────────── */
 .bap-stats {
   background: var(--white);
