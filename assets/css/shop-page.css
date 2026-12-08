@@ -100,7 +100,12 @@
   outline: none;
 }
 
-.bsh-filter-group__title:hover { background: var(--gray); }
+/* Survol : le thème Astra passait le texte en blanc, on garde le noir. */
+.bsh-filter-group__title:hover,
+.bsh-filter-group.open .bsh-filter-group__title:hover {
+  color: var(--black) !important;
+  background: #f5f5f7 !important;
+}
 
 .bsh-filter-group__title svg {
   width: 14px;
@@ -133,7 +138,7 @@
   transition: color 0.15s ease, background 0.15s ease;
 }
 
-.bsh-filter-item span { font-size: 0.72rem; color: var(--border); }
+.bsh-filter-item span { font-size: 0.72rem; color: #86868b; }
 
 .bsh-filter-item:hover { color: var(--g); background: rgba(45,74,53,0.04); }
 
