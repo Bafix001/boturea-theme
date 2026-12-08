@@ -162,8 +162,8 @@ boturea_breadcrumb();
       </div>
       <div class="bap-stat-sep"></div>
       <div class="bap-stat">
-        <span class="bap-stat__num" data-count="30">0</span><span class="bap-stat__plus">j</span>
-        <span class="bap-stat__label">Satisfait ou remboursé</span>
+        <span class="bap-stat__num" data-count="7">0</span><span class="bap-stat__plus">j</span>
+        <span class="bap-stat__label">Retour ou échange</span>
       </div>
       <div class="bap-stat-sep"></div>
       <div class="bap-stat">

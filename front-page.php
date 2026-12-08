@@ -97,8 +97,8 @@ get_header(); ?>
             <path d="M10 2l1.5 4.5H16l-3.8 2.8 1.5 4.5L10 11l-3.7 2.8 1.5-4.5L4 6.5h4.5z"/><path d="M10 18v-5"/>
           </svg>
         </div>
-        <div class="bt-stat-num">30j</div>
-        <div class="bt-stat-label">Satisfait ou remboursé</div>
+        <div class="bt-stat-num">7j</div>
+        <div class="bt-stat-label">Retour ou échange</div>
       </div>
     </div>
 

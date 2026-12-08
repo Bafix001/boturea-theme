@@ -2941,3 +2941,17 @@ add_filter( 'woocommerce_currency_symbol', function ( $symbol, $currency ) {
 add_filter( 'woocommerce_price_format', function ( $format ) {
     return boturea_is_xof() ? '%2$s&nbsp;%1$s' : $format; // montant puis « FCFA »
 } );
+
+/** Fiche produit : « Modèle » avec son accent, et pas de ligne « Poids » (inutile au client). */
+add_filter( 'woocommerce_attribute_label', function ( $label ) {
+    return 'Modele' === $label ? 'Modèle' : $label;
+} );
+add_filter( 'woocommerce_display_product_attributes', function ( $attrs ) {
+    unset( $attrs['weight'], $attrs['dimensions'] );
+    return $attrs;
+} );
+
+/** Titre de l'onglet (et de Google) pour l'accueil : plus parlant que « boturea.com ». */
+add_filter( 'pre_get_document_title', function ( $title ) {
+    return is_front_page() ? 'Boturea – Coques et accessoires iPhone & Samsung à Cotonou' : $title;
+} );
