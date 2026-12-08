@@ -184,13 +184,15 @@ function bsh_filter_url($base, $params = []) {
           <?php else : ?>
             <div class="bsh-product__placeholder"></div>
           <?php endif; ?>
-          <div class="bsh-product__overlay">
-            <a href="<?php echo esc_url($cart_url); ?>" class="bsh-product__cart">Ajouter au panier</a>
-          </div>
         </div>
         <div class="bsh-product__info">
           <a href="<?php echo esc_url($url); ?>" class="bsh-product__name"><?php echo esc_html($name); ?></a>
           <span class="bsh-product__price"><?php echo wp_kses_post($price); ?></span>
+          <?php // Bouton toujours visible (mobile) : même bouton que la page Coques, ouvre le panier latéral. ?>
+          <a href="<?php echo esc_url($cart_url); ?>" class="bsh-product__buy bpl-card__buy"<?php echo ! $is_var ? ' data-product-id="' . esc_attr($pid) . '"' : ''; ?>>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <?php echo $is_var ? 'Choix des options' : 'Ajouter au panier'; ?>
+          </a>
         </div>
       </div>
       <?php endwhile; ?>

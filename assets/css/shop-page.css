@@ -350,7 +350,7 @@
   color: var(--black);
   text-decoration: none;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
   line-height: 1.35;
@@ -421,3 +421,23 @@
   .bsh-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .bsh-grid-title { font-size: 1.2rem; }
 }
+
+/* Bouton panier toujours visible, collé en bas de la carte */
+.bsh-product { display: flex; flex-direction: column; }
+.bsh-product__info { flex: 1; }
+.bsh-product .bsh-product__buy {
+  margin-top: auto;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--black);
+  color: var(--white);
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transition: background 0.18s ease;
+}
+.bsh-product__price { margin-bottom: 10px; }
+.bsh-product .bsh-product__buy svg { width: 13px; height: 13px; flex-shrink: 0; }
+.bsh-product .bsh-product__buy:hover { background: var(--gold-dark, #333); color: var(--white); }

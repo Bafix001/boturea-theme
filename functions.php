@@ -1658,13 +1658,13 @@ function boturea_shop_hero_banner() {
 
   <!-- Contenu gauche -->
   <div class="bsh-content">
-    <span class="bsh-eyebrow">Accessoires premium</span>
+    <span class="bsh-eyebrow">Toute la boutique</span>
     <h1 class="bsh-title">
       Nos produits<br />
       <em>Boturea</em>
     </h1>
     <p class="bsh-desc">
-      Coques MagSafe, protège-écrans et accessoires premium<br />
+      Coques MagSafe, protège-écrans et accessoires premium
       pour iPhone &amp; Samsung. Qualité sans compromis.
     </p>
   </div>

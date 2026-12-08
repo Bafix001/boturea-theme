@@ -36,7 +36,7 @@
 .bsh-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to right, rgba(20,35,24,0.5) 0%, transparent 65%);
+  background: linear-gradient(to right, rgba(10,18,14,0.78) 0%, rgba(10,18,14,0.55) 35%, transparent 70%);
   z-index: 1;
 }
 
@@ -44,7 +44,7 @@
 .bsh-content {
   position: relative;
   z-index: 2;
-  padding: 0 6% 0 8%;
+  padding: 0 4% 0 5%;
   flex: 0 0 50%;
   max-width: 560px;
 }
@@ -56,13 +56,13 @@
   font-weight: var(--weight-semibold);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: rgba(255, 255, 255, 0.85);
   margin-bottom: 14px;
 }
 
 .bsh-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3.6rem);
+  font-size: clamp(2rem, 3.4vw, 3rem);
   font-weight: var(--weight-extrabold);
   color: var(--white);
   line-height: 1.08;
@@ -76,6 +76,7 @@
 }
 
 .bsh-desc {
+  max-width: 300px;
   font-family: var(--font-body);
   font-size: clamp(0.82rem, 1.4vw, 1rem);
   color: rgba(255, 255, 255, 0.72);
