@@ -196,3 +196,15 @@ html[data-bcur="EUR"] #order_review table.shop_table tr.bcur-note-row { display:
   line-height: 1;
 }
 .boturea-mobile-icons .blang-pill a { display: inline-flex; padding: 0 11px; flex: 0 0 auto; }
+
+/* Page de paiement sur téléphone : nom de la boutique à gauche, langue et
+   devise à droite, sans chevauchement. */
+@media (max-width: 600px) {
+  .boturea-nav--checkout .boturea-nav__inner--checkout {
+    justify-content: flex-start !important; gap: 8px; padding: 14px 16px !important;
+  }
+  .boturea-nav__inner--checkout > .blang-pill,
+  .boturea-nav__inner--checkout > [data-bcur-switch] { position: static; transform: none; }
+  .boturea-nav--checkout .boturea-nav__wordmark { margin-right: auto; }
+  .boturea-nav--checkout .boturea-nav__wordmark a { font-size: 1.15rem; }
+}

@@ -1182,3 +1182,19 @@ form.checkout[data-bpay="card"] .bpay-extra label::after { content: " *"; color:
 /* WooCommerce ajoute déjà son propre * sur les champs que son script d'adresse
    juge obligatoires pour le pays choisi : pas de doublon. */
 form.checkout[data-bpay="card"] .bpay-extra label:has(abbr.required)::after { content: none !important; }
+
+/* ─── Paiement sur téléphone ─────────────────────────────────────
+   1. Le récapitulatif (produits, livraison, total) passe AVANT le
+      formulaire : le client voit ce qu'il paie avant le bouton Commander.
+   2. Le tableau prend toute la largeur : les noms ne s'écrivent plus
+      un mot par ligne. */
+@media (max-width: 900px) {
+  .bco-col-right { order: -1; }
+  .bco-col-right__inner { padding: 20px 16px !important; }
+  #order_review table.shop_table {
+    padding: 0 !important; margin: 0 !important; border-left: 0 !important; border-right: 0 !important;
+  }
+  #order_review table.shop_table td, #order_review table.shop_table th { padding-left: 0 !important; padding-right: 0 !important; }
+  #order_review .bco-item-row { flex: 1 1 auto; min-width: 0; }
+  #order_review .bco-item-name { flex: 1 1 auto; min-width: 0; }
+}
