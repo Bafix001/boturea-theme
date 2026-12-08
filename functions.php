@@ -2148,13 +2148,6 @@ add_action( 'pre_get_posts', function ( $query ) {
         $tax_query['relation'] = 'AND';
     }
 
-    // Sans marque ni modèle choisis, la page est découpée en blocs par marque
-    // (Samsung puis iPhone) : on affiche tout sur une page pour que les blocs
-    // restent complets.
-    if ( empty( $_GET['modele'] ) && ! isset( boturea_brand_labels()[ $marque ] ) ) {
-        $query->set( 'posts_per_page', -1 );
-    }
-
     $query->set( 'tax_query', $tax_query );
 } );
 
@@ -2184,18 +2177,6 @@ function boturea_color_hex( $name ) {
 /** Marques reconnues dans les slugs pa_modele (iphone-16, samsung-galaxy-s26…). */
 function boturea_brand_labels() {
     return [ 'iphone' => 'iPhone', 'samsung' => 'Samsung' ];
-}
-
-/** Marque d'un produit (« iphone », « samsung »…) d'après son modèle, ou ''. */
-function boturea_product_brand( $product_id ) {
-    $slugs = wp_get_post_terms( $product_id, 'pa_modele', [ 'fields' => 'slugs' ] );
-    if ( is_wp_error( $slugs ) ) return '';
-    foreach ( array_keys( boturea_brand_labels() ) as $brand ) {
-        foreach ( $slugs as $slug ) {
-            if ( 0 === strpos( $slug, $brand . '-' ) ) return $brand;
-        }
-    }
-    return '';
 }
 
 /**
