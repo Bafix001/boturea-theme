@@ -236,18 +236,19 @@ foreach ($bts_cats as $slug => $m) {
         'sku'  => 'BOT-COQ-LIQ-IP16P',
       ],
       [
-        'name' => 'Transparente',
-        'sub'  => 'Anti-jaunissement · MagSafe',
-        'url'  => boturea_cat_url('coques-de-telephone'),
-        'bg'   => '#f5f0ec',
-        'sku'  => 'BOT-COQ-TRP-IP16',
+        'name'   => 'Collections Design',
+        'sub'    => 'Héritage béninois · iPhone & Samsung',
+        'url'    => home_url('/collections-design/'),
+        'bg'     => '#f5f0ec',
+        'design' => 'heritage-egungun-s26.jpg', // la coque Egoun-goun Samsung
       ],
       [
         'name' => 'Verres trempés',
         'sub'  => 'Protection 9H · iPhone & Samsung',
         'url'  => boturea_cat_url('accessoires-iphone'),
         'bg'   => '#ecf0f5',
-        'sku'  => 'BOT-VER-IP16',
+        'sku'  => 'BOT-VER-IP17P',
+        'cat'  => 'protecteurs-decran',
       ],
       [
         'name' => 'Accessoires',
@@ -259,8 +260,23 @@ foreach ($bts_cats as $slug => $m) {
     ];
 
     foreach ($collections as $col) :
-      $pid = wc_get_product_id_by_sku($col['sku']);
-      $img = $pid ? get_the_post_thumbnail_url($pid, 'woocommerce_single') : '';
+      $img = '';
+      if ( ! empty( $col['design'] ) ) {
+          // Photo de la coque design publiée, sinon l'image d'origine du thème.
+          $ids = get_posts( [ 'post_type' => 'product', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids',
+                              'meta_key' => '_boturea_design_file', 'meta_value' => $col['design'] ] );
+          $img = $ids ? get_the_post_thumbnail_url( $ids[0], 'woocommerce_single' ) : '';
+          if ( ! $img ) $img = get_stylesheet_directory_uri() . '/assets/images/inspiration/' . $col['design'];
+      } else {
+          $pid = ! empty( $col['sku'] ) ? wc_get_product_id_by_sku( $col['sku'] ) : 0;
+          $img = $pid ? get_the_post_thumbnail_url( $pid, 'woocommerce_single' ) : '';
+          if ( ! $img && ! empty( $col['cat'] ) ) {
+              // Sinon : le premier produit de la catégorie qui a une photo.
+              foreach ( wc_get_products( [ 'category' => [ $col['cat'] ], 'status' => 'publish', 'limit' => 10 ] ) as $cp ) {
+                  if ( $cp->get_image_id() ) { $img = wp_get_attachment_image_url( $cp->get_image_id(), 'woocommerce_single' ); break; }
+              }
+          }
+      }
     ?>
     <a class="btr-col-card" href="<?php echo esc_url($col['url']); ?>">
       <div class="btr-col-card__info">
