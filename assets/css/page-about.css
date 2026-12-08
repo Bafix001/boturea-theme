@@ -438,9 +438,11 @@ body .bap-designer__img img {
 
 /* ─── CTA FINAL ──────────────────────────────────────────────── */
 .bap-cta {
+  /* Bannière manga en fond, assombrie pour que le texte reste lisible. */
   background:
-    radial-gradient(ellipse at 30% 50%, rgba(232,160,32,0.2) 0%, transparent 55%),
-    linear-gradient(135deg, #1a2e1e 0%, #2d4a35 55%, #1a2e1e 100%);
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url('../images/banniere/banniere-manga.jpg') center / cover no-repeat,
+    #111;
   width: 100vw;
   margin-left: calc(-50vw + 50%);
   padding: 80px 0;
@@ -465,7 +467,7 @@ body .bap-designer__img img {
 .bap-cta__inner p {
   font-family: var(--font-body);
   font-size: 1rem;
-  color: rgba(255,255,255,0.6);
+  color: rgba(255,255,255,0.9);
   line-height: 1.7;
   margin: 0 0 32px;
 }
