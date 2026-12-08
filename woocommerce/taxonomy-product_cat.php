@@ -239,11 +239,40 @@ if ( $selected_marque ) {
   <!-- ── Grille produits ── -->
   <?php if ( woocommerce_product_loop() ) : ?>
 
-  <ul class="products bpl-grid">
+  <?php
+  // Blocs par marque (Samsung d'abord, puis iPhone) quand aucune marque ni
+  // aucun modèle n'est choisi. Une nouvelle coque Samsung ou iPhone rejoint
+  // son bloc toute seule, d'après son modèle.
+  $group_by_brand = ! $selected_marque && ! $selected_modele && count( $brands ) >= 2;
+  $current_brand  = null;
+  if ( $group_by_brand ) {
+      global $wp_query;
+      $brand_rank = array_flip( [ 'samsung', 'iphone' ] );
+      $rank = function ( $post ) use ( $brand_rank ) {
+          $b = boturea_product_brand( $post->ID );
+          return $brand_rank[ $b ] ?? 99;
+      };
+      usort( $wp_query->posts, function ( $a, $b ) use ( $rank ) { return $rank( $a ) <=> $rank( $b ); } );
+      $wp_query->rewind_posts();
+  }
+  ?>
+  <?php if ( ! $group_by_brand ) : ?><ul class="products bpl-grid"><?php endif; ?>
     <?php
     while ( have_posts() ) :
       the_post();
       global $product;
+      if ( $group_by_brand ) {
+          $p_brand = boturea_product_brand( get_the_ID() );
+          if ( $p_brand !== $current_brand ) {
+              if ( null !== $current_brand ) echo '</ul>';
+              $current_brand = $p_brand;
+              $all_labels    = boturea_brand_labels();
+              if ( isset( $all_labels[ $p_brand ] ) ) {
+                  echo '<h2 class="bcat-brand-title"><span class="bcat-brand-title__bar"></span>' . esc_html( $all_labels[ $p_brand ] ) . '</h2>';
+              }
+              echo '<ul class="products bpl-grid">';
+          }
+      }
       $pid        = $product->get_id();
       $url        = get_permalink( $pid );
       $name_p     = $product->get_name();

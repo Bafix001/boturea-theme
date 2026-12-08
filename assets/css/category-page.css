@@ -463,3 +463,24 @@ body .bacc-feature__img img {
   .bcat-page .bcat-brands { gap: 8px; }
   .bcat-page .bcat-brand { padding: 9px 16px; font-size: 14px; }
 }
+
+/* ── Blocs par marque (Samsung / iPhone), même titre que Collections Design ── */
+.bcat-page .bcat-brand-title {
+  display: flex; align-items: center; gap: 14px;
+  max-width: 1440px; box-sizing: border-box;
+  margin: 0 auto; padding: 36px 7vw 0;
+  font-family: var(--font-body);
+  font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+  font-weight: var(--weight-bold, 700);
+  color: var(--black);
+  letter-spacing: -0.02em;
+}
+.bcat-page .bcat-brand-title__bar {
+  display: inline-block; width: 4px; height: 1.2em;
+  background: var(--gold); border-radius: 2px; flex-shrink: 0;
+}
+.bcat-page .bcat-brand-title + ul.products.bpl-grid { padding-top: 20px !important; }
+.bcat-page ul.products.bpl-grid:has(+ .bcat-brand-title) { padding-bottom: 24px !important; }
+@media (max-width: 768px) {
+  .bcat-page .bcat-brand-title { padding: 28px 6vw 0; }
+}
