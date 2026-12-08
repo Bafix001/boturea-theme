@@ -204,3 +204,8 @@
   margin-top: 4px;
 }
 .bct-submit:hover { background: var(--gold-dark); }
+
+/* Appeler / WhatsApp : deux cartes côte à côte au-dessus du formulaire */
+.bct-info--quick { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.bct-card--wa .bct-card__icon { background: #25d366; color: #fff; }
+@media (max-width: 480px) { .bct-info--quick { grid-template-columns: 1fr; } }
