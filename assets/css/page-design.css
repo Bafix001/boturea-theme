@@ -486,3 +486,9 @@ body .bdc-card__img img {
 @media (max-width: 640px) {
   .bdc-section ul.products.bpl-grid.bdc-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
 }
+
+/* Téléphone : la bannière garde les proportions de l'image (4:1), sans
+   grande bande noire en dessous. */
+@media (max-width: 640px) {
+  .bdc-hero-full { height: auto !important; min-height: 0 !important; max-height: none !important; aspect-ratio: 2160 / 540; }
+}

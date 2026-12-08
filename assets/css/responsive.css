@@ -232,7 +232,7 @@
   .blf-right { padding: 36px 24px !important; }
 
   /* ── Page design ── */
-  .bdc-hero-full { height: 48vh !important; }
+  /* .bdc-hero-full : hauteur gérée dans page-design.css */
   .bdc-static-hero { height: 40vh !important; }
 
   /* ── Checkout ── */
