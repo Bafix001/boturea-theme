@@ -197,9 +197,7 @@
   /* ── Dashboard stats ── */
   .bac-stats-row { grid-template-columns: 1fr !important; }
 
-  /* ── Tables → scroll ── */
-  .woocommerce-cart-form { overflow-x: auto !important; }
-  .woocommerce-cart-form table.shop_table { min-width: 500px !important; }
+  /* ── Panier : affichage en cartes, voir cart.css ── */
   .woocommerce-cart-form table thead { display: none !important; }
   .woocommerce-cart-form table td { display: block !important; padding: 8px 16px !important; border-bottom: none !important; }
   .woocommerce-cart-form table tr { border-bottom: 1px solid var(--border) !important; display: block !important; padding: 12px 0 !important; }

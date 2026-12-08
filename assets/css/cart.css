@@ -342,3 +342,52 @@
   .woocommerce-cart-form table td { display: block !important; padding: 10px 16px !important; }
   .woocommerce-cart-form table tr { border-bottom: 2px solid var(--border) !important; }
 }
+
+/* ─── Panier sur téléphone : une carte par produit ──────────────
+   Photo à gauche ; nom, quantité et sous-total à droite ; croix en haut.
+   Remplace l'affichage en tableau qui débordait de l'écran. */
+@media (max-width: 768px) {
+  .woocommerce-cart-form table.shop_table,
+  .woocommerce-cart-form table.shop_table tbody {
+    display: block !important; width: 100% !important; min-width: 0 !important; table-layout: auto !important;
+  }
+  .woocommerce-cart-form table.shop_table tr.cart_item {
+    display: grid !important;
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    column-gap: 14px; row-gap: 8px;
+    align-items: center;
+    position: relative;
+    padding: 16px !important;
+  }
+  .woocommerce-cart-form table.shop_table tr.cart_item td {
+    display: block !important; width: auto !important; padding: 0 !important;
+    border: 0 !important; text-align: left !important; min-width: 0 !important;
+  }
+  .woocommerce-cart-form table.shop_table tr.cart_item td::before { display: none !important; }
+  .woocommerce-cart-form table td.product-remove {
+    position: absolute !important; top: 10px; right: 10px;
+  }
+  .woocommerce-cart-form table td.product-thumbnail { grid-column: 1; grid-row: 1 / span 2; }
+  .woocommerce-cart-form table td.product-thumbnail img { width: 72px !important; height: 72px !important; object-fit: contain; }
+  .woocommerce-cart-form table td.product-name {
+    grid-column: 2 / 4; grid-row: 1; padding-right: 30px !important;
+    font-size: .9rem; line-height: 1.35; overflow-wrap: anywhere;
+  }
+  .woocommerce-cart-form table.shop_table tr.cart_item td.product-price { display: none !important; }
+  .woocommerce-cart-form table td.product-quantity { grid-column: 2; grid-row: 2; }
+  .woocommerce-cart-form table td.product-quantity .quantity { margin: 0 !important; }
+  .woocommerce-cart-form table td.product-subtotal {
+    grid-column: 3; grid-row: 2; text-align: right !important; font-weight: 700; white-space: nowrap;
+  }
+  /* Ligne code promo / mise à jour : tout sur la largeur de l'écran */
+  .woocommerce-cart-form table.shop_table tr:not(.cart_item) td {
+    display: block !important; width: 100% !important; box-sizing: border-box;
+  }
+  .woocommerce-cart-form .coupon { display: flex !important; flex-direction: column; gap: 8px; width: 100% !important; }
+  .woocommerce-cart-form .coupon input, .woocommerce-cart-form .coupon .button,
+  .woocommerce-cart-form td.actions > .button { width: 100% !important; margin: 0 0 8px !important; float: none !important; }
+  .woocommerce-cart-form .coupon .button {
+    min-height: 44px; border: 1px solid var(--black) !important; border-radius: 10px !important;
+    background: var(--white) !important; color: var(--black) !important; font-weight: 600 !important;
+  }
+}
