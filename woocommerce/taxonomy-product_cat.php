@@ -169,7 +169,6 @@ if ( $selected_marque ) {
 
   <div class="bpl-toolbar bpl-toolbar--filters">
     <span class="bpl-count">
-      <?php woocommerce_result_count(); ?>
     </span>
 
     <div class="bpl-toolbar__controls">
