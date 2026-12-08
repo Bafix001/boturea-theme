@@ -2924,3 +2924,20 @@ add_action( 'template_redirect', function () {
     wp_safe_redirect( add_query_arg( 'post_type', 'product' ), 302 );
     exit;
 } );
+
+/**
+ * Prix en franc CFA au format local : « 10 000 FCFA » au lieu de
+ * « CFA10,000.00 ». Le FCFA n'a pas de centimes. Ne s'applique qu'au FCFA.
+ */
+function boturea_is_xof() {
+    return function_exists( 'get_woocommerce_currency' ) && 'XOF' === get_woocommerce_currency();
+}
+add_filter( 'wc_get_price_decimals', function ( $d ) { return boturea_is_xof() ? 0 : $d; } );
+add_filter( 'wc_get_price_thousand_separator', function ( $s ) { return boturea_is_xof() ? "\u{00A0}" : $s; } );
+add_filter( 'wc_get_price_decimal_separator', function ( $s ) { return boturea_is_xof() ? ',' : $s; } );
+add_filter( 'woocommerce_currency_symbol', function ( $symbol, $currency ) {
+    return 'XOF' === $currency ? 'FCFA' : $symbol;
+}, 10, 2 );
+add_filter( 'woocommerce_price_format', function ( $format ) {
+    return boturea_is_xof() ? '%2$s&nbsp;%1$s' : $format; // montant puis « FCFA »
+} );
