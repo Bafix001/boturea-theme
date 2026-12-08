@@ -158,7 +158,7 @@ function bsh_filter_url($base, $params = []) {
 
     <div class="bsh-grid-head">
       <h2 class="bsh-grid-title">
-        <?php echo $current_slug ? esc_html($current_cat->name) : 'Tous les produits'; ?>
+        <?php echo is_search() ? 'Résultats pour « ' . esc_html( get_search_query() ) . ' »' : ( $current_slug ? esc_html($current_cat->name) : 'Tous les produits' ); ?>
       </h2>
       <div class="bsh-grid-meta">
         <div class="bsh-ordering"><?php woocommerce_catalog_ordering(); ?></div>

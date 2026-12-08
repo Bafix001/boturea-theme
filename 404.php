@@ -18,6 +18,7 @@ get_header();
 
     <form method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" class="b404-search" role="search">
       <input type="search" name="s" placeholder="Rechercher un produit…" autocomplete="off" />
+      <input type="hidden" name="post_type" value="product" />
       <button type="submit" aria-label="Lancer la recherche">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
       </button>

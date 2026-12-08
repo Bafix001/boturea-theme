@@ -445,4 +445,5 @@
 }
 .bsh-product__price { margin-bottom: 10px; }
 .bsh-product .bsh-product__buy svg { width: 13px; height: 13px; flex-shrink: 0; }
+.bsh-product .bsh-product__buy { white-space: nowrap; padding: 0 8px; }
 .bsh-product .bsh-product__buy:hover { background: var(--gold-dark, #333); color: var(--white); }

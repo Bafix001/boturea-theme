@@ -1574,6 +1574,7 @@ function boturea_inject_nav() {
 <div class="boturea-search-bar" id="boturea-search-bar" role="search">
   <form method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
     <input type="search" name="s" placeholder="Rechercher un produit…" autocomplete="off" />
+      <input type="hidden" name="post_type" value="product" />
     <button type="submit" aria-label="Lancer la recherche">
       <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/>
@@ -1648,7 +1649,7 @@ add_action( 'wp_body_open', 'boturea_inject_nav', 1 );
 // ══════════════════════════════════════════════════════════════
 
 function boturea_shop_hero_banner() {
-    if ( ! is_shop() ) return;
+    if ( ! is_shop() || is_search() ) return; // pas de bannière sur les résultats de recherche
     ?>
 <div class="bsh-hero">
 
@@ -2912,3 +2913,14 @@ add_action( 'wp_footer', function () {
         . wp_json_encode( boturea_chatbot_data(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . ';'
         . file_get_contents( $file ) . '</script>' . "\n";
 }, 60 );
+
+/**
+ * Recherche : toujours chercher dans les produits. Sans ça, WordPress
+ * affichait une liste d'articles (avec l'e-mail de l'auteur), sans prix ni
+ * bouton panier. Les anciens liens ?s=… sont renvoyés vers la recherche produits.
+ */
+add_action( 'template_redirect', function () {
+    if ( is_admin() || ! is_search() || isset( $_GET['post_type'] ) ) return;
+    wp_safe_redirect( add_query_arg( 'post_type', 'product' ), 302 );
+    exit;
+} );
