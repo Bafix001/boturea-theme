@@ -7,7 +7,6 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 // Styles d'exemple « Collections Design », redirections, outil admin de nettoyage.
 require_once get_stylesheet_directory() . '/inc/collections-design.php';
-require_once get_stylesheet_directory() . '/inc/prix-2026-12.php'; // nouveaux prix, appliqués une fois
 if ( is_admin() ) {
     require_once get_stylesheet_directory() . '/inc/admin-nettoyage.php';
 }
