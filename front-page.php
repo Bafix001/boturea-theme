@@ -251,6 +251,12 @@ foreach ($bts_cats as $slug => $m) {
         'cat'  => 'protecteurs-decran',
       ],
       [
+        'name'    => 'Coques Samsung',
+        'sub'     => 'Silicone · Galaxy S26 & S26 Ultra',
+        'url'     => add_query_arg( 'marque', 'samsung', boturea_cat_url('coques-de-telephone') ),
+        'product' => 'coque-en-silicone-pour-samsung-galaxy-s26-ultra', // photo de ce produit
+      ],
+      [
         'name' => 'Accessoires',
         'sub'  => 'Verres trempés & porte-cartes',
         'url'  => boturea_cat_url('accessoires-iphone'),
@@ -269,6 +275,10 @@ foreach ($bts_cats as $slug => $m) {
           if ( ! $img ) $img = get_stylesheet_directory_uri() . '/assets/images/inspiration/' . $col['design'];
       } else {
           $pid = ! empty( $col['sku'] ) ? wc_get_product_id_by_sku( $col['sku'] ) : 0;
+          if ( ! $pid && ! empty( $col['product'] ) ) {
+              $pp  = get_page_by_path( $col['product'], OBJECT, 'product' );
+              $pid = $pp ? $pp->ID : 0;
+          }
           $img = $pid ? get_the_post_thumbnail_url( $pid, 'woocommerce_single' ) : '';
           if ( ! $img && ! empty( $col['cat'] ) ) {
               // Sinon : le premier produit de la catégorie qui a une photo.
