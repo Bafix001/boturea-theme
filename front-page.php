@@ -214,7 +214,7 @@ foreach ($bts_cats as $slug => $m) {
   <div class="btr-collections__head">
     <h2 class="btr-collections__title">Nos Collections</h2>
     <div class="btr-collections__nav">
-      <a href="<?php echo esc_url(home_url('/nos-collections/')); ?>" class="btr-collections__all">Voir plus</a>
+      <a href="<?php echo esc_url(boturea_shop_url()); ?>" class="btr-collections__all">Voir plus</a>
     </div>
   </div>
 

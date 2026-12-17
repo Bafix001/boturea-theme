@@ -107,3 +107,24 @@ add_action( 'template_redirect', function () {
         exit;
     }
 } );
+
+// Page « Nos collections » retirée (doublon de l'accueil et de la boutique) :
+// son ancienne adresse renvoie vers la boutique.
+add_action( 'template_redirect', function () {
+    $path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+    if ( preg_match( '#^(en/)?nos-collections$#', $path ) ) {
+        wp_safe_redirect( boturea_shop_url(), 301 );
+        exit;
+    }
+}, 1 );
+
+// Une seule fois : la page « Nos collections » passe en brouillon (rien n'est
+// supprimé, elle peut être republiée depuis l'admin WordPress).
+add_action( 'init', function () {
+    if ( get_option( 'boturea_nos_collections_brouillon' ) ) return;
+    $page = get_page_by_path( 'nos-collections' );
+    if ( $page && 'publish' === $page->post_status ) {
+        wp_update_post( [ 'ID' => $page->ID, 'post_status' => 'draft' ] );
+    }
+    update_option( 'boturea_nos_collections_brouillon', 1 );
+} );
