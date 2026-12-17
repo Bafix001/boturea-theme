@@ -279,19 +279,16 @@ foreach ($bts_cats as $slug => $m) {
       }
     ?>
     <a class="btr-col-card" href="<?php echo esc_url($col['url']); ?>">
-      <div class="btr-col-card__info">
-        <span class="btr-col-card__name"><?php echo esc_html($col['name']); ?></span>
-        <span class="btr-col-card__sub"><?php echo esc_html($col['sub']); ?></span>
-      </div>
-      <div class="btr-col-card__img" style="background:<?php echo esc_attr($col['bg']); ?>;">
+      <div class="btr-col-card__img">
         <?php if ($img) : ?>
           <img src="<?php echo esc_url($img); ?>" alt="<?php echo esc_attr($col['name']); ?>" loading="lazy" />
         <?php endif; ?>
       </div>
-      <span class="btr-col-card__cta">
-        Découvrir
-        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </span>
+      <div class="btr-col-card__info">
+        <span class="btr-col-card__sub"><?php echo esc_html($col['sub']); ?></span>
+        <span class="btr-col-card__name"><?php echo esc_html($col['name']); ?></span>
+        <span class="btr-col-card__cta">Découvrir ›</span>
+      </div>
     </a>
     <?php endforeach; ?>
   </div>

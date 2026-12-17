@@ -95,116 +95,62 @@
   stroke-linejoin: round;
 }
 
-/* ─── Grille ─────────────────────────────────────────────────── */
+/* ─── Grille : cartes façon Apple (photo en haut, texte centré dessous) ─── */
 .btr-collections__grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-/* ─── Carte ──────────────────────────────────────────────────── */
 .btr-col-card {
   display: flex;
   flex-direction: column;
   text-decoration: none;
+  background: #fff;
   border-right: 1px solid var(--border);
-  position: relative;
-  overflow: hidden;
-  min-height: 400px;
-  background: var(--white);
-  transition: background 0.22s ease;
-}
-
-.btr-col-card:last-child {
-  border-right: none;
-}
-
-.btr-col-card:hover {
-  background: #f7f7f8;
-}
-
-/* ── Nom en haut (style rhinoshield) ── */
-.btr-col-card__info {
-  padding: 18px 20px 16px;
-  flex-shrink: 0;
   border-bottom: 1px solid var(--border);
+  padding: 40px 24px 44px;
 }
+.btr-col-card:nth-child(3n) { border-right: none; }
 
-.btr-col-card__name {
-  display: block;
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  font-weight: var(--weight-medium);
-  color: var(--black);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-
-.btr-col-card__sub {
-  display: block;
-  font-family: var(--font-body);
-  font-size: 0.7rem;
-  color: var(--muted);
-  line-height: 1.4;
-  margin-top: 2px;
-}
-
-/* ── Image qui remplit le bas ── */
 .btr-col-card__img {
-  flex: 1;
+  height: 340px;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  padding: 28px 16px 24px;
 }
-
 .btr-col-card__img img {
-  width: 100%;
-  max-height: 220px;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
-  transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
+  transition: transform 0.4s ease;
 }
+.btr-col-card:hover .btr-col-card__img img { transform: scale(1.04); }
 
-.btr-col-card:hover .btr-col-card__img img {
-  transform: scale(1.07) translateY(-6px);
-}
-
-/* ── Flèche discrète au survol ── */
-.btr-col-card__cta {
-  position: absolute;
-  bottom: 14px;
-  right: 16px;
+.btr-col-card__info {
+  margin-top: 36px;
+  text-align: center;
   display: flex;
-  align-items: center;
-  gap: 4px;
+  flex-direction: column;
+  gap: 8px;
+}
+.btr-col-card__sub {
   font-family: var(--font-body);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: var(--weight-semibold);
-  color: var(--g);
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  color: #b64400;
 }
-
-.btr-col-card__cta svg {
-  width: 13px;
-  height: 13px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.18s ease;
+.btr-col-card__name {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  color: var(--black);
+  line-height: 1.35;
 }
-
-.btr-col-card:hover .btr-col-card__cta {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.btr-col-card:hover .btr-col-card__cta svg {
-  transform: translateX(3px);
+.btr-col-card:hover .btr-col-card__name { text-decoration: underline; }
+.btr-col-card__cta {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--black);
+  margin-top: 8px;
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -739,15 +685,6 @@ body .btr-dc-card__img img {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .btr-col-card:nth-child(3) {
-    border-right: none;
-  }
-
-  .btr-col-card:nth-child(4),
-  .btr-col-card:nth-child(5) {
-    border-top: 1px solid var(--border);
-  }
-
   .btr-bs-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -783,20 +720,6 @@ body .btr-dc-card__img img {
     overflow-x: auto;
   }
 
-  .btr-col-card {
-    min-height: 280px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .btr-col-card:nth-child(3) {
-    border-right: 1px solid var(--border);
-  }
-
-  .btr-col-card:nth-child(odd):last-child {
-    grid-column: span 2;
-    border-right: none;
-  }
-
   .btr-bs-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -808,4 +731,19 @@ body .btr-dc-card__img img {
   .btr-bs-cta {
     padding: 28px 20px;
   }
+}
+
+/* Cartes Collections : 2 colonnes sous 768px, défilement au-dessous de 480px */
+@media (max-width: 768px) {
+  .btr-col-card { padding: 24px 14px 28px; }
+  .btr-col-card:nth-child(3n) { border-right: 1px solid var(--border); }
+  .btr-col-card:nth-child(2n) { border-right: none; }
+  .btr-col-card__img { height: 200px; }
+  .btr-col-card__info { margin-top: 20px; }
+  .btr-col-card__name { font-size: 1rem; }
+}
+@media (max-width: 480px) {
+  .btr-collections__grid { gap: 0 !important; padding: 0 !important; }
+  .btr-col-card, .btr-col-card:nth-child(2n) { border-right: 1px solid var(--border); border-bottom: none; }
+  .btr-col-card__img { height: 260px; }
 }
