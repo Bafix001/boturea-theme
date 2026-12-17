@@ -826,9 +826,7 @@ function boturea_render_cart_drawer() {
         </div>
         <div class="bcd-item__right">
           <span class="bcd-item__price"><?php echo wp_kses_post( wc_price( $item['line_total'] + $item['line_tax'] ) ); ?></span>
-          <button type="button" class="bcd-item__remove" aria-label="Retirer du panier">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>
-          </button>
+          <button type="button" class="bcd-item__remove" aria-label="Retirer du panier">Supprimer</button>
         </div>
       </div>
       <?php endforeach; ?>
