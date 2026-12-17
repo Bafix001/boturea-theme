@@ -1229,6 +1229,8 @@ body #customer_details label { text-transform: none !important; letter-spacing: 
 body.woocommerce-checkout .required,
 body.woocommerce-checkout abbr.required,
 body.woocommerce-checkout label .required,
+body.woocommerce-checkout #customer_details label .required,
+body.woocommerce-checkout #customer_details .form-row .required,
 body.woocommerce-checkout .woocommerce-terms-and-conditions-wrapper .required { color: #86868b !important; text-decoration: none !important; border: 0 !important; font-weight: 400 !important; }
 /* Mode carte : une seule étoile (WooCommerce met déjà la sienne en <span>) */
 body form.checkout[data-bpay="card"] #billing_email_field label::after,
