@@ -447,3 +447,59 @@
 .bsh-product .bsh-product__buy svg { width: 13px; height: 13px; flex-shrink: 0; }
 .bsh-product .bsh-product__buy { white-space: nowrap; padding: 0 8px; }
 .bsh-product .bsh-product__buy:hover { background: var(--gold-dark, #333); color: var(--white); }
+
+/* ════════════════════════════════════════════════════════════
+   STYLE APPLE — fond blanc, grille à fines lignes, texte centré
+   ════════════════════════════════════════════════════════════ */
+body.woocommerce-shop, body.search, body .bsh-page { background: #fff !important; }
+
+.bsh-sidebar { border-radius: 12px; border-color: #d2d2d7; }
+.bsh-sidebar__header { background: #fff; }
+.bsh-sidebar__title svg { stroke: #1d1d1f; }
+.bsh-grid-head { border-bottom: none; margin-bottom: 0; }
+.bsh-grid-title { font-family: var(--font-body); font-weight: var(--weight-semibold); font-size: 2rem; }
+
+.bsh-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid #d2d2d7;
+}
+.bsh-product,
+.bsh-product:hover {
+  background: #fff;
+  border: none;
+  border-right: 1px solid #d2d2d7;
+  border-bottom: 1px solid #d2d2d7;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  padding: 32px 18px 34px;
+  text-align: center;
+}
+.bsh-product:nth-child(3n) { border-right: none; }
+.bsh-product__img-wrap { display: block; background: none; aspect-ratio: auto; height: 260px; }
+.bsh-product__img-wrap img { padding: 0; }
+.bsh-product:hover .bsh-product__img-wrap img { transform: scale(1.04); }
+.bsh-product__info { border-top: none; padding: 24px 0 0; align-items: center; gap: 8px; }
+.bsh-product__name { font-size: 1rem; font-weight: var(--weight-regular); color: #1d1d1f; }
+.bsh-product__name:hover { color: #1d1d1f; text-decoration: underline; }
+.bsh-product__price { font-size: 0.95rem; font-weight: var(--weight-regular); color: #1d1d1f; margin-bottom: 14px; }
+.bsh-product .bsh-product__buy { border-radius: 100px; padding: 0 18px; height: 36px; }
+.bsh-product .bsh-product__buy svg { display: none; }
+
+.bsh-pagination .woocommerce-pagination ul li a:hover,
+.bsh-pagination .woocommerce-pagination ul li span.current { background: #1d1d1f; border-color: #1d1d1f; }
+
+@media (max-width: 960px) {
+  .bsh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bsh-product:nth-child(3n) { border-right: 1px solid #d2d2d7; }
+  .bsh-product:nth-child(2n) { border-right: none; }
+}
+@media (max-width: 480px) {
+  .bsh-grid { gap: 0; }
+  .bsh-product, .bsh-product:hover { padding: 20px 10px 24px; }
+  .bsh-product__img-wrap { height: 170px; }
+  .bsh-product__info { padding-top: 16px; gap: 6px; }
+  .bsh-product__name { font-size: 0.88rem; }
+  .bsh-product .bsh-product__buy { font-size: 0.72rem; padding: 0 12px; height: 32px; }
+}

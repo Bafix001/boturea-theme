@@ -177,13 +177,13 @@ function bsh_filter_url($base, $params = []) {
         $cart_url = $is_var ? $url : esc_url(add_query_arg('add-to-cart', $pid, wc_get_cart_url()));
       ?>
       <div class="bsh-product">
-        <div class="bsh-product__img-wrap">
+        <a href="<?php echo esc_url($url); ?>" class="bsh-product__img-wrap" tabindex="-1" aria-hidden="true">
           <?php if ($img) : ?>
             <img src="<?php echo esc_url($img); ?>" alt="<?php echo esc_attr($name); ?>" loading="lazy" />
           <?php else : ?>
             <div class="bsh-product__placeholder"></div>
           <?php endif; ?>
-        </div>
+        </a>
         <div class="bsh-product__info">
           <a href="<?php echo esc_url($url); ?>" class="bsh-product__name"><?php echo esc_html($name); ?></a>
           <span class="bsh-product__price"><?php echo wp_kses_post($price); ?></span>
