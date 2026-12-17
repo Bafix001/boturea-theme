@@ -287,10 +287,6 @@ if ( $selected_marque ) {
     ?>
     <li class="product bpl-card">
 
-      <?php if ( $is_bestseller ) : ?>
-      <span class="bpl-card__badge">Top vente</span>
-      <?php endif; ?>
-
       <!-- Image + carrousel -->
       <?php
         // Une seule vraie balise <img> (chargement paresseux natif intact),
@@ -357,6 +353,23 @@ if ( $selected_marque ) {
 
       <!-- Infos -->
       <div class="bpl-card__info">
+        <?php if ( $p_couleur_terms ) : ?>
+        <div class="bpl-card__swatches">
+          <?php foreach ( array_slice( $p_couleur_terms, 0, 5 ) as $c ) :
+            $swatch_index = $gallery_by_color[ $c->slug ] ?? null;
+          ?>
+            <button type="button"
+                    class="bpl-card__swatch<?php echo ( 0 === $swatch_index ) ? ' active' : ''; ?>"
+                    <?php echo null !== $swatch_index ? 'data-gallery-index="' . esc_attr( $swatch_index ) . '"' : ''; ?>
+                    style="background:<?php echo esc_attr( boturea_color_hex( $c->name ) ); ?>"
+                    title="<?php echo esc_attr( $c->name ); ?>"
+                    aria-label="Voir en <?php echo esc_attr( $c->name ); ?>"></button>
+          <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
+        <?php if ( $is_bestseller ) : ?>
+        <span class="bpl-card__badge">Top vente</span>
+        <?php endif; ?>
         <a href="<?php echo esc_url( $url ); ?>" class="bpl-card__name">
           <?php echo esc_html( $name_p ); ?>
         </a>
@@ -366,20 +379,6 @@ if ( $selected_marque ) {
 
         <div class="bpl-card__price-row">
           <span class="bpl-card__price"><?php echo wp_kses_post( $product->get_price_html() ); ?></span>
-          <?php if ( $p_couleur_terms ) : ?>
-          <div class="bpl-card__swatches">
-            <?php foreach ( array_slice( $p_couleur_terms, 0, 5 ) as $c ) :
-              $swatch_index = $gallery_by_color[ $c->slug ] ?? null;
-            ?>
-              <button type="button"
-                      class="bpl-card__swatch<?php echo ( 0 === $swatch_index ) ? ' active' : ''; ?>"
-                      <?php echo null !== $swatch_index ? 'data-gallery-index="' . esc_attr( $swatch_index ) . '"' : ''; ?>
-                      style="background:<?php echo esc_attr( boturea_color_hex( $c->name ) ); ?>"
-                      title="<?php echo esc_attr( $c->name ); ?>"
-                      aria-label="Voir en <?php echo esc_attr( $c->name ); ?>"></button>
-            <?php endforeach; ?>
-          </div>
-          <?php endif; ?>
         </div>
 
         <div class="bpl-card__actions">

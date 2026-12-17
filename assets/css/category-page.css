@@ -463,3 +463,80 @@ body .bacc-feature__img img {
   .bcat-page .bcat-brands { gap: 8px; }
   .bcat-page .bcat-brand { padding: 9px 16px; font-size: 14px; }
 }
+
+/* ════════════════════════════════════════════════════════════
+   STYLE APPLE — fond blanc, grille à fines lignes, texte centré,
+   pastilles couleur au-dessus du nom, « Top vente » en orange
+   ════════════════════════════════════════════════════════════ */
+body .bcat-page { background: #fff; }
+body .bcat-page ul.products.bpl-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  max-width: 1280px;
+  padding: 0 !important;
+  margin: 28px auto 60px !important;
+  border-top: 1px solid #d2d2d7 !important;
+  overflow: visible !important;
+}
+body .bcat-page ul.products li.product.bpl-card,
+body .bcat-page ul.products li.product.bpl-card:hover {
+  flex: initial !important;
+  transform: none !important;
+  max-width: none !important;
+  background: #fff !important;
+  border: none !important;
+  border-right: 1px solid #d2d2d7 !important;
+  border-bottom: 1px solid #d2d2d7 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 36px 20px 38px !important;
+  text-align: center;
+}
+body .bcat-page ul.products li.product.bpl-card:nth-child(3n) { border-right: none !important; }
+body .bcat-page .bpl-card__img { background: none !important; aspect-ratio: auto !important; height: 300px; }
+body .bcat-page .bpl-card__img-link { padding: 0 !important; }
+body .bcat-page .bpl-card__counter,
+body .bcat-page .bpl-card__desc { display: none !important; }
+body .bcat-page .bpl-card__info { padding: 26px 0 0 !important; align-items: center !important; gap: 8px !important; }
+body .bcat-page .bpl-card__swatches { justify-content: center !important; margin-bottom: 6px; gap: 7px !important; }
+body .bcat-page .bpl-card__swatch { width: 12px !important; height: 12px !important; }
+body .bcat-page .bpl-card__badge {
+  position: static;
+  background: none;
+  padding: 0;
+  color: #b64400;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.78rem;
+  font-weight: var(--weight-semibold);
+}
+body .bcat-page .bpl-card__name {
+  text-align: center !important;
+  font-size: 1.05rem !important;
+  font-weight: var(--weight-regular) !important;
+  color: #1d1d1f !important;
+}
+body .bcat-page .bpl-card__name:hover { text-decoration: underline !important; }
+body .bcat-page .bpl-card__price-row { justify-content: center !important; margin: 4px 0 14px !important; }
+body .bcat-page .bpl-card__price { text-align: center !important; font-weight: var(--weight-regular) !important; color: #1d1d1f !important; }
+body .bcat-page .bpl-card__actions { justify-content: center; }
+body .bcat-page .bpl-card__buy {
+  flex: 0 0 auto !important;
+  height: 36px !important;
+  padding: 0 20px !important;
+  border-radius: 100px !important;
+  font-size: 0.78rem !important;
+}
+body .bcat-page .bpl-card__buy svg { display: none !important; }
+
+@media (max-width: 768px) {
+  body .bcat-page ul.products.bpl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  body .bcat-page ul.products li.product.bpl-card:nth-child(3n) { border-right: 1px solid #d2d2d7 !important; }
+  body .bcat-page ul.products li.product.bpl-card:nth-child(2n) { border-right: none !important; }
+  body .bcat-page ul.products li.product.bpl-card { padding: 22px 10px 26px !important; }
+  body .bcat-page .bpl-card__img { height: 170px; }
+  body .bcat-page .bpl-card__info { padding-top: 16px !important; gap: 6px !important; }
+  body .bcat-page .bpl-card__name { font-size: 0.88rem !important; }
+  body .bcat-page .bpl-card__buy { height: 32px !important; padding: 0 12px !important; font-size: 0.72rem !important; }
+}
