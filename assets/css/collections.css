@@ -801,3 +801,6 @@ body .btr-dc-card__img img {
   .btr-bs-card__img { height: 240px; }
 }
 body .btr-bestsellers .btr-bs-card a.button { align-self: center; width: auto !important; display: inline-block !important; padding: 10px 24px !important; }
+
+/* Images entières, petite marge en haut et en bas */
+.btr-col-card__img, .btr-bs-card__img { padding: 6px 0; box-sizing: border-box; overflow: visible; }

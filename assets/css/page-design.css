@@ -551,3 +551,12 @@ body .bdc-grid .bpl-card__buy svg { display: none !important; }
   body .bdc-grid .bpl-card__name { font-size: 0.88rem !important; }
   body .bdc-grid .bpl-card__buy { height: 32px !important; padding: 0 12px !important; font-size: 0.72rem !important; }
 }
+
+/* Image entière dans sa case (avant : image carrée plus haute que la case, haut coupé) */
+body .bdc-grid .bpl-card__img { position: relative !important; overflow: visible !important; }
+body .bdc-grid .bpl-card__img-link { position: absolute !important; inset: 0 !important; }
+body .bdc-grid li.product.bpl-card .bpl-card__img-link img {
+  position: absolute !important; inset: 6px 0 !important;
+  width: 100% !important; height: calc(100% - 12px) !important; max-width: 100% !important;
+  margin: 0 !important; object-fit: contain !important;
+}

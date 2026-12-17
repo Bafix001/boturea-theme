@@ -1447,3 +1447,7 @@ body .bsp-rel-card__price { color: #1d1d1f; font-weight: var(--weight-regular); 
 body .bsp-attr-table { border: none; border-top: 1px solid #d2d2d7; border-radius: 0; }
 body .bsp-attr-row { border-bottom: 1px solid #d2d2d7; }
 body .bsp-attr-label { background: none; padding-left: 0; }
+
+/* Recommandé pour vous : image entière */
+body .bsp-rel-card__img { position: relative; overflow: visible; }
+body .bsp-rel-card__img img { position: absolute; inset: 6px 0; width: 100%; height: calc(100% - 12px); object-fit: contain; }
