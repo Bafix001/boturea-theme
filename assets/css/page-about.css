@@ -532,3 +532,73 @@ body .bap-designer__img img {
   .bap-designer__visual { grid-template-columns: 1fr; height: auto; }
   body .bap-designer__img img { height: 220px !important; }
 }
+
+/* ════════════════════════════════════════════════════════════
+   NETTOYAGE STYLE APPLE — mêmes images et textes, rendu plus calme :
+   fond blanc partout, plus de cartes ni de halos, chiffres alignés.
+   ════════════════════════════════════════════════════════════ */
+body:has(.bap-page), body .bap-page { background: #fff !important; }
+body .bap-title-block { background: #fff; padding: 88px 24px 24px; }
+body .bap-intro { background: #fff; padding: 72px 0 96px; }
+
+/* Titres : même poids partout, couleur d'accent seulement sur les mots en italique */
+body .bap-page h1, body .bap-page h2 { font-family: var(--font-body) !important; font-weight: var(--weight-semibold) !important; letter-spacing: -0.03em !important; }
+body .bap-eyebrow { font-size: 0.8rem; letter-spacing: 0.08em; color: #6e6e73; }
+body .bap-designer .bap-eyebrow, body .bap-cta .bap-eyebrow { color: rgba(255,255,255,0.7); }
+
+/* Boutons : pilules noires (blanches sur fond sombre) */
+body .bap-btn { background: #1d1d1f; border-radius: 100px; }
+body .bap-btn:hover { background: #424245; transform: none; }
+body .bap-designer .bap-btn, body .bap-cta .bap-btn { background: #fff; color: #1d1d1f !important; }
+body .bap-designer .bap-btn:hover, body .bap-cta .bap-btn:hover { background: #e8e8ed; color: #1d1d1f !important; }
+body .bap-btn--outline, body .bap-designer .bap-btn--outline, body .bap-cta .bap-btn--outline { background: transparent !important; border: 1px solid rgba(255,255,255,0.6); color: #fff !important; }
+body .bap-btn--outline:hover, body .bap-designer .bap-btn--outline:hover, body .bap-cta .bap-btn--outline:hover { background: rgba(255,255,255,0.12) !important; color: #fff !important; }
+
+/* Visuel publicitaire : plus de halo bleu ni d'ombre */
+body .bap-intro__img { box-shadow: none; border-radius: 18px; }
+body .bap-intro__img img { border-radius: 18px; }
+body .bap-intro__badge { box-shadow: none; border-radius: 14px; }
+
+/* Bande de produits qui défile : fond blanc, vignettes gris clair */
+body .bap-slider-section { background: #fff; padding: 24px 0 80px; }
+body .bap-slide { background: #f5f5f7; border-radius: 18px; }
+body .bap-slide img { filter: none; object-fit: contain; }
+
+/* Engagements : 4 colonnes séparées par de fines lignes, sans cartes */
+body .bap-values { background: #fff; padding: 88px 0; border-top: 1px solid #d2d2d7; }
+body .bap-values__grid { gap: 0; border-top: 1px solid #d2d2d7; margin-top: 36px; }
+body .bap-value-card,
+body .bap-value-card:hover {
+  background: none; border: none; border-radius: 0; box-shadow: none; transform: none;
+  border-right: 1px solid #d2d2d7; padding: 36px 24px 8px;
+}
+body .bap-value-card:last-child { border-right: none; }
+body .bap-value-card__icon { background: none; width: auto; height: auto; justify-content: flex-start; margin-bottom: 14px; }
+body .bap-value-card__icon svg { width: 30px; height: 30px; }
+
+/* Collections de design : étiquettes discrètes */
+body .bap-designer__tags span { color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); letter-spacing: 0.04em; }
+
+/* Chiffres : nombre et unité sur la même ligne, en noir */
+body .bap-stats { padding: 80px 0; border-bottom: none; }
+body .bap-stat { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: baseline; }
+body .bap-stat__num { font-family: var(--font-body); font-weight: var(--weight-semibold); color: #1d1d1f; font-size: 3.2rem; }
+body .bap-stat__plus { font-family: var(--font-body); font-weight: var(--weight-semibold); color: #1d1d1f; font-size: 2rem; vertical-align: baseline; line-height: 1; margin-left: 2px; }
+body .bap-stat__label { flex-basis: 100%; font-size: 0.95rem; color: #6e6e73; margin-top: 10px; letter-spacing: 0; }
+body .bap-stat-sep { background: #d2d2d7; }
+
+@media (max-width: 900px) {
+  body .bap-values__grid { grid-template-columns: 1fr 1fr; gap: 0; }
+  body .bap-value-card:nth-child(2n) { border-right: none; }
+  body .bap-value-card:nth-child(n+3) { border-top: 1px solid #d2d2d7; }
+}
+@media (max-width: 640px) {
+  body .bap-title-block { padding: 56px 20px 12px; }
+  body .bap-intro { padding: 48px 0 64px; }
+  body .bap-values { padding: 64px 0; }
+  body .bap-values__grid { grid-template-columns: 1fr; }
+  body .bap-value-card, body .bap-value-card:hover, body .bap-value-card:nth-child(2n) { border-right: none; padding: 28px 4px 24px; }
+  body .bap-value-card + .bap-value-card { border-top: 1px solid #d2d2d7; }
+  body .bap-slider-section { padding: 8px 0 56px; }
+  body .bap-stats { padding: 56px 0; }
+}
