@@ -1198,3 +1198,83 @@ form.checkout[data-bpay="card"] .bpay-extra label:has(abbr.required)::after { co
   #order_review .bco-item-row { flex: 1 1 auto; min-width: 0; }
   #order_review .bco-item-name { flex: 1 1 auto; min-width: 0; }
 }
+
+/* =====================================================================
+   STYLE APPLE — page Commander : fond blanc, sans cartes, titres nets,
+   champs arrondis, choix soulignés en bleu, bouton noir en pilule.
+   (Aucun champ ni moyen de paiement modifié : apparence seulement.)
+   ===================================================================== */
+body.woocommerce-checkout:not(.woocommerce-order-received),
+body.woocommerce-checkout:not(.woocommerce-order-received) .ast-container,
+body.woocommerce-checkout:not(.woocommerce-order-received) #primary,
+body.woocommerce-checkout:not(.woocommerce-order-received) .woocommerce,
+body.woocommerce-checkout:not(.woocommerce-order-received) #main,
+body.woocommerce-checkout:not(.woocommerce-order-received) .site-main { background: #fff !important; }
+
+/* Colonnes sans cadre ni ombre */
+body .bco-col-left,
+body .bco-col-right__inner { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; }
+body .bco-cols { gap: 64px !important; max-width: 1080px !important; margin: 24px auto 64px !important; }
+body .bco-col-right__inner { border-top: 1px solid #d2d2d7 !important; padding-top: 24px !important; }
+body.woocommerce-checkout #order_review { border: 0 !important; padding: 0 !important; background: transparent !important; }
+
+/* Code promo : une simple ligne */
+body .checkout_coupon { max-width: 1080px !important; margin-left: auto !important; margin-right: auto !important; background: transparent !important; border: 0 !important; border-bottom: 1px solid #d2d2d7 !important; border-radius: 0 !important; padding: 0 0 20px !important; }
+body .checkout_coupon input[name="coupon_code"] { background: #fff !important; border: 1px solid #d2d2d7 !important; border-radius: 12px !important; height: 48px !important; }
+body .checkout_coupon .button.button { background: #fff !important; color: #0066cc !important; border: 1px solid #0066cc !important; border-radius: 100px !important; box-shadow: none !important; height: 48px !important; padding: 0 22px !important; text-transform: none !important; letter-spacing: normal !important; font-weight: 500 !important; }
+body .checkout_coupon .button.button:hover { background: #0066cc !important; color: #fff !important; }
+
+/* Titres de section */
+body #customer_details h3,
+body .bco-payment-title { font-size: 1.5rem !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: -0.01em !important; color: #1d1d1f !important; padding-left: 0 !important; border-left: 0 !important; margin-bottom: 20px !important; }
+body #customer_details h3::before,
+body .bco-payment-title::before { display: none !important; }
+
+/* Libellés et champs */
+body #customer_details label { text-transform: none !important; letter-spacing: normal !important; font-size: 0.9rem !important; font-weight: 500 !important; color: #1d1d1f !important; }
+body #customer_details label .required { color: #6e6e73 !important; }
+body #customer_details input.input-text,
+body #customer_details select,
+body #customer_details textarea,
+body #customer_details .select2-container .select2-selection--single { border: 1px solid #d2d2d7 !important; border-radius: 12px !important; min-height: 50px !important; background: #fff !important; box-shadow: none !important; font-size: 1rem !important; }
+body #customer_details input.input-text:focus,
+body #customer_details select:focus,
+body #customer_details textarea:focus { border-color: #0066cc !important; box-shadow: 0 0 0 3px rgba(0,102,204,.15) !important; outline: none !important; }
+
+/* Choix « Mobile Money / Carte bancaire » */
+body #customer_details .bpay-choice label.radio { background: #fff !important; border: 1px solid #d2d2d7 !important; border-radius: 12px !important; color: #1d1d1f !important; box-shadow: none !important; }
+body #customer_details .bpay-choice input.input-radio:checked + label.radio { border: 2px solid #0066cc !important; background: #fff !important; }
+
+/* Modes de livraison */
+body ul#shipping_method li { background: #fff !important; border: 1px solid #d2d2d7 !important; border-radius: 12px !important; }
+body ul#shipping_method li:has(input:checked) { border: 2px solid #0066cc !important; background: #fff !important; }
+body ul#shipping_method input[type="radio"] { accent-color: #0066cc !important; }
+
+/* Bloc de paiement FedaPay */
+body #payment ul.payment_methods li,
+body #payment ul.payment_methods li:has(input:checked) { background: #fff !important; border: 1px solid #d2d2d7 !important; border-radius: 12px !important; }
+body #payment .payment_box { background: #f5f5f7 !important; border-radius: 10px !important; color: #6e6e73 !important; }
+body #payment .payment_box::before { display: none !important; }
+body .woocommerce-privacy-policy-text { padding-left: 0 !important; padding-right: 0 !important; color: #86868b !important; font-size: 0.8rem !important; }
+
+/* Récapitulatif */
+body .bco-summary-shipping__banner,
+body .bco-summary-shipping__banner--unlocked { background: transparent !important; border: 0 !important; padding: 0 0 16px !important; color: #1d1d1f !important; border-radius: 0 !important; }
+body .bco-item-thumb { width: 64px !important; height: 64px !important; background: #f5f5f7 !important; border: 0 !important; border-radius: 12px !important; overflow: visible !important; }
+body .bco-item-thumb img { width: 100% !important; height: 100% !important; object-fit: contain !important; padding: 6px !important; box-sizing: border-box !important; border-radius: 12px !important; mix-blend-mode: multiply; }
+body .bco-item-qty { background: #1d1d1f !important; color: #fff !important; border-radius: 100px !important; border: 2px solid #fff !important; min-width: 22px !important; height: 22px !important; top: -8px !important; right: -8px !important; }
+body #order_review table tfoot tr.order-total th,
+body #order_review table tfoot tr.order-total td { font-size: 1.3rem !important; font-weight: 600 !important; color: #1d1d1f !important; }
+body #order_review .bcur-note { background: transparent !important; padding-left: 0 !important; padding-right: 0 !important; color: #6e6e73 !important; }
+
+/* Bouton final : noir, en pilule */
+body #payment #place_order { background: #1d1d1f !important; color: #fff !important; border-radius: 100px !important; box-shadow: none !important; text-transform: none !important; letter-spacing: normal !important; font-weight: 500 !important; font-size: 1.05rem !important; min-height: 54px !important; }
+body #payment #place_order:hover { background: #000 !important; }
+body #payment .woocommerce-terms-and-conditions-wrapper input[type="checkbox"] { accent-color: #0066cc !important; }
+
+@media (max-width: 900px) {
+  body .bco-cols { gap: 32px !important; padding: 0 20px !important; margin: 16px auto 48px !important; }
+  body .checkout_coupon { margin: 16px 20px 0 !important; }
+  body .bco-col-right__inner { border-top: 0 !important; padding-top: 0 !important; border-bottom: 1px solid #d2d2d7 !important; padding-bottom: 24px !important; }
+  body #payment #place_order { width: 100% !important; }
+}
