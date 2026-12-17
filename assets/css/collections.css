@@ -747,3 +747,57 @@ body .btr-dc-card__img img {
   .btr-col-card, .btr-col-card:nth-child(2n) { border-right: 1px solid var(--border); border-bottom: none; }
   .btr-col-card__img { height: 260px; }
 }
+
+/* ════ Nos produits phares : même style que Nos Collections, 4 sur une ligne ════ */
+.btr-bestsellers { background: #fff !important; border-top: 1px solid var(--border); }
+.btr-bs-head { border-bottom: 1px solid var(--border); }
+.btr-bs-title { font-family: var(--font-body); }
+.btr-bs-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0; }
+.btr-bs-card,
+.btr-bs-card:hover {
+  margin: 0;
+  padding: 40px 24px 44px;
+  border: none;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+  background: #fff;
+  transform: none;
+  opacity: 1;
+  animation: none;
+  text-align: center;
+}
+.btr-bs-card:nth-child(4n) { border-right: none; }
+.btr-bs-card__img { aspect-ratio: auto; height: 300px; margin-bottom: 28px; }
+.btr-bs-card__img img { max-width: 100%; max-height: 100%; }
+.btr-bs-card:hover .btr-bs-card__img img { transform: scale(1.04); }
+.btr-bs-card__name { font-size: 1.05rem; font-weight: var(--weight-regular, 400); line-height: 1.35; margin-bottom: 10px; }
+.btr-bs-card__name:hover { color: var(--black); text-decoration: underline; }
+.btr-bs-card__price { color: var(--black); font-weight: var(--weight-regular, 400); font-size: 1rem; margin-bottom: 18px; }
+.btr-bs-card .button,
+.btr-bs-card .add_to_cart_button,
+.btr-bs-card:hover .button,
+.btr-bs-card:hover .add_to_cart_button {
+  display: inline-block !important;
+  width: auto !important;
+  padding: 10px 22px !important;
+  border-radius: 100px !important;
+  background: var(--black) !important;
+}
+.btr-bs-cta { border-top: none; }
+
+@media (max-width: 1024px) {
+  .btr-bs-card { padding: 28px 12px 32px; }
+  .btr-bs-card__img { height: 220px; }
+  .btr-bs-card__name { font-size: 0.92rem; }
+}
+@media (max-width: 768px) {
+  .btr-bs-card:nth-child(2n) { border-right: none; }
+}
+@media (max-width: 480px) {
+  .btr-bs-grid { gap: 0 !important; padding: 0 !important; }
+  .btr-bs-card, .btr-bs-card:nth-child(2n) { border-right: 1px solid var(--border) !important; border-bottom: none !important; }
+  .btr-bs-card__img { height: 240px; }
+}
+body .btr-bestsellers .btr-bs-card a.button { align-self: center; width: auto !important; display: inline-block !important; padding: 10px 24px !important; }

@@ -376,14 +376,7 @@ if ( $design_products ) : ?>
   <div class="btr-bestsellers__inner">
 
     <div class="btr-bs-head">
-      <div>
-        <span class="btr-bs-eyebrow">✦ Les plus populaires</span>
-        <h2 class="btr-bs-title">Best-Sellers</h2>
-      </div>
-      <div class="btr-bs-head-right">
-        <div class="btr-bs-pulse-dot"></div>
-        <span class="btr-bs-live">Mis à jour en temps réel</span>
-      </div>
+      <h2 class="btr-bs-title">Nos produits phares</h2>
     </div>
 
     <div class="btr-bs-grid">
@@ -424,26 +417,12 @@ if ( $design_products ) : ?>
         ]];
       }
       $bestsellers = wc_get_products( $bs_query_args );
-      $rank_labels = ['🔥 N°1', '⭐ N°2', '✦ N°3', '✦ N°4'];
-      $bi = 0;
       foreach ($bestsellers as $product) :
         $pid   = $product->get_id();
         $img   = get_the_post_thumbnail_url($pid, 'woocommerce_single');
         $url   = get_permalink($pid);
-        $rank  = $rank_labels[$bi] ?? ('N°' . ($bi+1));
-        $delay = $bi * 0.12;
       ?>
-      <article class="btr-bs-card btr-bs-card--rank-<?php echo $bi+1; ?> reveal"
-               style="animation-delay:<?php echo $delay; ?>s">
-
-        <!-- Badge rang -->
-        <span class="btr-bs-rank"><?php echo $rank; ?></span>
-
-        <!-- Numéro en grand en fond -->
-        <span class="btr-bs-rank-bg"><?php echo $bi+1; ?></span>
-
-        <!-- Effet shimmer -->
-        <div class="btr-bs-shimmer"></div>
+      <article class="btr-bs-card">
 
         <a href="<?php echo esc_url($url); ?>" class="btr-bs-card__link">
           <div class="btr-bs-card__img">
@@ -464,7 +443,7 @@ if ( $design_products ) : ?>
         </div>
 
       </article>
-      <?php $bi++; endforeach; ?>
+      <?php endforeach; ?>
     </div>
 
 
