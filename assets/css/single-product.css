@@ -1314,3 +1314,136 @@ body .bsp-toast__img {
   }
   .bsp-toast__cta { display: none; }
 }
+
+/* ════════════════════════════════════════════════════════════
+   STYLE APPLE — fond blanc, photo sur gris clair, colonne d'achat sans cadre,
+   lignes fines au lieu des boîtes. Placé en fin de fichier : remplace le style ci-dessus.
+   ════════════════════════════════════════════════════════════ */
+body.single-product, body .bsp-page { background: #fff !important; }
+
+/* Galerie : grande photo sur gris clair, miniatures en ligne dessous */
+body .bsp-gallery { flex-direction: column; align-items: stretch; gap: 18px; }
+body .bsp-gallery__main {
+  order: 1;
+  background: #f5f5f7;
+  border: none;
+  border-radius: 18px;
+  padding: 48px;
+}
+body .bsp-gallery__main #bsp-main-img { mix-blend-mode: multiply; }
+body .bsp-gallery__thumbs {
+  order: 2;
+  flex: 0 0 auto;
+  flex-direction: row;
+  justify-content: center;
+  max-height: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+body .bssp-thumb, body .bsp-thumb {
+  flex: 0 0 64px; width: 64px; height: 64px;
+  background: #f5f5f7;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  opacity: 1;
+}
+body .bssp-thumb img, body .bsp-thumb img { object-fit: contain; mix-blend-mode: multiply; }
+body .bssp-thumb.active, body .bssp-thumb:hover { border-color: #1d1d1f; }
+body .bsp-gallery__dots { display: none; }
+
+/* Colonne d'achat : plus de cadre, typographie simple */
+body .bsp-info { background: none; border: none; border-radius: 0; padding: 8px 0 0 16px; }
+body .bsp-new {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: var(--weight-semibold);
+  color: #b64400;
+  margin-bottom: 6px;
+}
+body .bsp-title {
+  font-size: clamp(1.7rem, 2.8vw, 2.5rem) !important;
+  font-weight: var(--weight-semibold) !important;
+  line-height: 1.12 !important;
+  margin-bottom: 14px !important;
+}
+body .bsp-info .price,
+body .bsp-price .price,
+body .bsp-price {
+  font-size: 1.2rem !important;
+  font-weight: var(--weight-regular) !important;
+  color: #1d1d1f !important;
+}
+body .bsp-price { margin: 14px 0 18px !important; }
+body .bsp-excerpt { color: #1d1d1f !important; font-size: 0.98rem !important; line-height: 1.6 !important; }
+body .bsp-sep { margin: 24px 0; }
+
+/* Couleurs : cartes légères, sans ombre ni saut */
+body .bsp-color-label { font-size: 0.95rem; color: #1d1d1f; }
+body .bsp-color-card,
+body .bsp-color-card:hover { box-shadow: none; transform: none; border: 1px solid #d2d2d7; border-radius: 12px; }
+body .bsp-color-card.active { border: 2px solid #1d1d1f; box-shadow: none; }
+body .bsp-color-card__thumb { background: #f5f5f7; }
+
+/* Livraison : petit encadré gris clair */
+body .bsp-delivery-box { background: #f5f5f7; border: none; border-radius: 14px; padding: 4px 18px; margin-top: 22px; }
+
+/* Catégorie / étiquettes : inutile pour le client */
+body .bsp-meta { display: none; }
+
+/* Description / infos : simples lignes, sans boîte */
+body .bsp-lower { margin-top: 64px; }
+body .bsp-lower .woocommerce-tabs {
+  background: none !important;
+  border: none !important;
+  border-top: 1px solid #d2d2d7 !important;
+  border-radius: 0 !important;
+}
+body .bsp-lower .woocommerce-tabs ul.tabs,
+body .bsp-lower .woocommerce-tabs ul.tabs li { background: none !important; }
+body .bsp-lower .woocommerce-tabs ul.tabs li { border-bottom: 1px solid #d2d2d7 !important; }
+body .bsp-lower .woocommerce-tabs ul.tabs li:last-child { border-bottom: 1px solid #d2d2d7 !important; }
+body .bsp-lower .woocommerce-tabs ul.tabs li a {
+  padding: 22px 0 !important;
+  font-size: 1.15rem !important;
+  color: #1d1d1f !important;
+}
+body .bsp-lower .woocommerce-tabs ul.tabs li.active a,
+body .bsp-lower .woocommerce-tabs ul.tabs li a:hover { color: #1d1d1f !important; }
+body .bsp-lower .woocommerce-tabs .panel { padding: 8px 0 28px !important; color: #1d1d1f !important; font-size: 0.98rem !important; }
+
+/* Recommandé pour vous : même cartes que la page d'accueil */
+body .bsp-related { margin-top: 56px; }
+body .bsp-related__head { border-bottom: none; margin-bottom: 12px; }
+body .bsp-related__title { font-size: clamp(1.5rem, 2.4vw, 2rem) !important; font-weight: var(--weight-semibold) !important; }
+body .bsp-related__all { color: #1d1d1f; }
+body .bsp-related__grid {
+  border: none;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0 !important;
+}
+body .bsp-rel-card { text-align: center; padding: 32px 18px 36px; }
+body .bsp-rel-card:hover { background: #fff; }
+body .bsp-rel-card__img { background: none; padding: 0; height: 240px; aspect-ratio: auto; }
+body .bsp-rel-card:hover .bsp-rel-card__img img { transform: scale(1.04); }
+body .bsp-rel-card__info { border-top: none; padding: 24px 0 0; align-items: center; gap: 8px; }
+body .bsp-rel-card__name { font-size: 1rem; font-weight: var(--weight-regular); }
+body .bsp-rel-card:hover .bsp-rel-card__name { text-decoration: underline; }
+body .bsp-rel-card__desc, body .bsp-rel-card__arrow { display: none; }
+body .bsp-rel-card__price { color: #1d1d1f; font-weight: var(--weight-regular); font-size: 0.95rem; }
+
+@media (max-width: 900px) {
+  body .bsp-info { padding: 8px 0 0; }
+  body .bsp-gallery__main { padding: 28px; }
+}
+@media (max-width: 640px) {
+  body .bsp-rel-card { padding: 22px 10px 26px; }
+  body .bsp-rel-card__img { height: 160px; }
+  body .bsp-rel-card__name { font-size: 0.9rem; }
+}
+
+/* Tableau Couleur / Modèle : lignes simples */
+body .bsp-attr-table { border: none; border-top: 1px solid #d2d2d7; border-radius: 0; }
+body .bsp-attr-row { border-bottom: 1px solid #d2d2d7; }
+body .bsp-attr-label { background: none; padding-left: 0; }

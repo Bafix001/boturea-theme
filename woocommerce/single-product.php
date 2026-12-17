@@ -138,6 +138,12 @@ while ( have_posts() ) :
     <!-- DROITE : Buy-box -->
     <div class="bsp-info">
 
+      <!-- « Nouveau » : produit mis en ligne depuis moins de 60 jours -->
+      <?php $created = $product->get_date_created(); ?>
+      <?php if ( $created && $created->getTimestamp() > time() - 60 * DAY_IN_SECONDS ) : ?>
+        <span class="bsp-new">Nouveau</span>
+      <?php endif; ?>
+
       <!-- Titre -->
       <h1 class="bsp-title"><?php the_title(); ?></h1>
 
