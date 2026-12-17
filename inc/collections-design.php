@@ -61,7 +61,6 @@ function boturea_render_design_card( $product ) {
     $pid    = $product->get_id();
     $url    = get_permalink( $pid );
     $img    = get_the_post_thumbnail_url( $pid, 'woocommerce_single' );
-    $modele = boturea_product_modele( $product );
     $is_var = $product->is_type( 'variable' );
     ?>
     <li class="product bpl-card">
@@ -73,7 +72,7 @@ function boturea_render_design_card( $product ) {
         </a>
       </div>
       <div class="bpl-card__info">
-        <a href="<?php echo esc_url( $url ); ?>" class="bpl-card__name"><?php echo esc_html( $modele ); ?></a>
+        <a href="<?php echo esc_url( $url ); ?>" class="bpl-card__name"><?php echo esc_html( $product->get_name() ); ?></a>
         <div class="bpl-card__price-row">
           <span class="bpl-card__price"><?php echo wp_kses_post( $product->get_price_html() ); ?></span>
         </div>
